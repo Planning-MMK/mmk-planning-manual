@@ -161,9 +161,10 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 /* ---------- ข้อมูลบทเรียน (สรุปจาก PowerPoint ในโฟลเดอร์ Power Point) ---------- */
 const GROUPS={
  A:{n:"A · ตั้งค่าระบบและอ่านผล MRP",d:"เข้าใจว่า D365 คำนวณแผนและ Stock อย่างไร ก่อนลงมือแก้ข้อมูล"},
- B:{n:"B · คู่มือส่วนงาน MRP",d:"งาน Job ผลิตและ PO วัตถุดิบ/บรรจุภัณฑ์ใน D365",subs:{
+ B:{n:"B · คู่มือส่วนงาน MRP",d:"งาน Job ผลิต, PO วัตถุดิบ/บรรจุภัณฑ์ และ Tips & Tricks ใน D365",subs:{
   B1:{n:"B1 · Job ผลิตใน D365",d:"ปรับ แก้ ตรวจ Job และเปิด Job Rework"},
-  B2:{n:"B2 · PO วัตถุดิบและบรรจุภัณฑ์",d:"เปิด เพิ่ม แบ่งรอบ และแก้วันส่งของ PO ใน D365"}}},
+  B2:{n:"B2 · PO วัตถุดิบและบรรจุภัณฑ์",d:"เปิด เพิ่ม แบ่งรอบ และแก้วันส่งของ PO ใน D365"},
+  B3:{n:"B3 · Tips & Tricks",d:"เทคนิคอ่านหน้า Net Requirement, Inventory Transactions และแก้ Junk Plan ใน D365"}}},
  C:{n:"C · คู่มือส่วนงาน MPS",d:"ภาพรวมการวางแผนผลิต: เครื่องจักร กำลังผลิต ตารางงาน และวิธีลงแผนในไฟล์ Daily Plan"},
  D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"}
 };
@@ -198,48 +199,6 @@ const L=[
  check:["Released products › Plan › Item coverage","+New › Overview: Site = MMK, Warehouse = 100","Planned order type = Transfer, Main warehouse = 200","Coverage group = PRTO1D-3N1 (ตามตัวอย่างในเอกสาร)","Save แล้วรัน MRP ตรวจผลก่อนใช้งานจริง"],
  quiz:[{q:"Item ที่เก็บ Stock 2 คลัง ต้องทำอะไรเพื่อให้ระบบสร้างแผนโอนย้าย",o:["ตั้ง Planned order type เป็น Transfer ที่ Item coverage","เปิด PR เองทุกครั้ง","เพิ่ม Safety stock"],a:0,w:"ตามเอกสาร W-PLN-004 ต้องตั้ง Item coverage ให้ Planned order type = Transfer"},{q:"Coverage group PRTO1D-3N1 ตามเอกสารหมายถึงอะไร",o:["รวบความต้องการ 3 วัน โอนล่วงหน้า 1 วัน","รวบความต้องการ 1 วัน โอนล่วงหน้า 3 วัน","สั่งซื้อ 1 ครั้งต่อ 3 วัน"],a:1,w:"เอกสารอธิบายว่ารวบแผนที่ 1 วัน และ Transfer stock ล่วงหน้า 3 วันก่อนวันใช้งาน"}],
  open:["ภาพหน้า 5 หัวข้อหน้าจอเขียน Warehouse 200 แต่แถวที่ตั้งเป็น 100 ข้อความเขียน 100 และ Main warehouse = 200","ภาพ Overview แสดงกลุ่ม P30D-7N365 ส่วน Tab General ระบุ PRTO1D-3N1 เอกสารไม่อธิบายความต่าง","ชื่อคลังปลายทางในคำอธิบายสะกดเพี้ยน ควรยืนยันว่าคือ Warehouse 100 หรือไม่","เอกสารไม่ระบุเกณฑ์เลือก Coverage group ตามประเภท Item และไม่ระบุว่าหลังรัน MRP ควรตรวจแผนโอนหรือไม่"]},
-
-{id:"l-netreq",g:"A",t:"อ่านหน้า Net Requirement: ระบบมอง Inventory อย่างไร",who:"MRP · Tip & Trick 04.12.2026",slides:7,
- src:"Tip & Trick การคำนวณ Inventory ใน D365 ของ MMK.pptx",
- one:"RM, PK, Semi, Bulk คำนวณระดับ Warehouse ส่วน FG คำนวณระดับ Inventory status และ SO / FC / แผนผลิต ผูกกับ status Available เสมอ",
- steps:[["RM, PK, Semi, Bulk: ดูระดับ Warehouse","แผนผลิตมอง Stock ที่ WH100 ก่อน ถ้าไม่พอระบบ Gen plan transfer จาก WH200 (ตัวอย่างกล่อง 4PC2340939) ถ้า WH200 ไม่พออีกจะเสนอเป็น PO"],["FG: ดูระดับ Inventory status","ระบบแยกบรรทัดตาม status เช่น Available และ Hold (ตัวอย่าง 1201ABS0028: Hold มี On-hand 480 ชิ้น แต่ไม่มี Demand)"],["ดู Inventory blocking","Blocking = No เบิกใช้ได้ (11 status) · Blocking = Yes เบิกใช้ไม่ได้ (7 status)"],["เจอบรรทัด Inventory journal ติดลบ","Lot ที่เป็น Reject, Scrap, ShortPO ระบบสร้าง journal ติดลบเพื่อหักออกจาก On-hand ไม่ใช่ข้อมูลผิด"]],
- tables:[
-  {h:"Inventory status 18 รายการ",c:["Blocking","จำนวน","Status"],r:[["No · เบิกใช้ได้","11","Available (ของดี) · Reserved (จองไปผลิต) · Hold (รอตัดสินใจ) · Reserved M (จองวัตถุดิบไปผลิต) · Hold-Exp (หมดอายุ) · Pre-order (พร้อมขาย จอง Pre-order) · Incoming (รับจากการซื้อ รอ QA) · PassWCon (พร้อมขาย/ใช้ แบบมีเงื่อนไข) · PD-Hold (ปัญหาหน้างาน รอ QA) · Rework (รอแก้ไข) · Reject-Exp (อายุ Package เกิน 5 ปี)"],["Yes · เบิกใช้ไม่ได้","7","Reject (ไม่ได้คุณภาพ) · Scrap (ห้ามเคลื่อนย้าย) · ShortPO (รอทำคืน CN จาก SUP) · GRADE-B · Stock-Diff · WIP (องค์ประกอบไม่ครบ) · Return (รับคืนจากลูกค้า)"]]},
-  {h:"ตัวอย่างการหัก Reject / Scrap / ShortPO (4PC2340939 · WH200)",c:["รายการ","จำนวน"],r:[["On-hand สะสม","4,813"],["Inventory journal (13/1/2026)","−13"],["Stock ที่ระบบนำไปคำนวณ","4,800"]]}],
- warn:["ถ้าต้องดูว่า FG พอส่งหรือไม่ ให้ดูที่ status Available เป็นหลัก ส่วน Stock ใน status อื่น เช่น Hold ต้องติดตามแยกกับ QA"],
- check:["RM/PK/Semi/Bulk ที่เก็บ 2 WH ตั้งเป็น Item coverage หรือ Item transfer แล้ว","FG: ตรวจที่บรรทัด Available","รู้ว่า status ใดมี Inventory blocking = Yes","เห็น journal ติดลบของ Reject/Scrap/ShortPO แล้วไม่ตกใจ"],
- quiz:[{q:"FG 480 ชิ้นอยู่ใน status Hold ในหน้า Net Requirement จะถูกนำไปตัดกับ SO หรือไม่",o:["ถูกตัด เพราะเบิกได้","ไม่ถูกตัด เพราะ SO/FC/แผนผลิตผูกกับ Available เสมอ","ถูกตัดเฉพาะวันที่ครบกำหนด"],a:1,w:"SO, FC และแผนผลิตกำหนด Inventory status = Available เสมอ Stock status อื่นจึงไม่ถูกนำมาตัด"},{q:"4PC2340939 ที่ WH200 มี On-hand สะสม 4,813 และ journal −13 ระบบใช้ Stock กี่ชิ้นคำนวณ",o:["4,813","4,826","4,800"],a:2,w:"4,813 − 13 = 4,800"},{q:"WH100 ไม่พอ ระบบทำอะไร (เมื่อ Item ตั้ง Item coverage/transfer แล้ว)",o:["Gen planned transfer จาก WH200","เปิด PO ทันที","ไม่ทำอะไร"],a:0,w:"ถ้า WH200 ไม่พออีก จึงเสนอเป็น Purchase order"}],
- open:[]},
-
-{id:"l-invtx",g:"A",t:"อ่าน Inventory Transactions",who:"MRP · Tip & Trick",slides:4,
- src:"Tip & Trick วิธีดู Inventory Transactions.pptx",
- one:"สถานะ Sold และ Purchased เป็นสถานะทางบัญชี ไม่ได้แปลว่าขายหรือซื้อ ใช้กับทุกเอกสาร เช่น เบิกเข้าผลิตก็ขึ้น Sold",
- steps:[["ดูคอลัมน์หลัก","Item number · Unit · Batch number · Reference · Number · Receipt / Issue · Quantity · Physical date / Financial date · Warehouse / Location / Inventory status · Modified by"],["อ่านสถานะ Receipt และ Issue","ดูตารางด้านล่างว่าอยู่ขั้นไหน: สั่ง รับ ตัด หรือลงบัญชี"],["ดู Reference + Number","บอกว่ารายการมาจากเอกสารต้นทางประเภทใด (PO, KPD, SO, IJ, WK, KTO)"]],
- tables:[
-  {h:"Receipt (ของเข้า · Qty +)",c:["สถานะ","ความหมาย"],r:[["Ordered","มีเอกสารสั่งแล้ว ของยังไม่มา"],["Received","รับจริงแล้ว ยังไม่ลงบัญชี"],["Purchased","รับแล้ว และลงบัญชีแล้ว"]]},
-  {h:"Issue (ของออก · Qty −)",c:["สถานะ","ความหมาย"],r:[["On order","มีความต้องการ ยังไม่ได้จอง"],["Reserved ordered","จองจากของที่สั่งไว้ (จองจาก PO)"],["Reserved physical","จองจาก Stock ที่มีอยู่"],["Picked","หยิบของแล้ว"],["Deducted","ตัดจริงแล้ว ยังไม่ลงบัญชี"],["Sold","ตัดแล้ว และลงบัญชีแล้ว"]]},
-  {h:"Reference + Number",c:["Reference","Number","ความหมาย"],r:[["Purchase order","PO…","รับ RM/PK จาก Supplier หรือคืนของให้ Supplier"],["Production line","KPD…","เบิก RM/PK เข้า Job ผลิต (Picking list) หรือคืนจากไลน์"],["Production","KPD…","รับสินค้าที่ผลิตเสร็จเข้า Stock (Report as finished)"],["Sales order","SO…","ส่งสินค้าให้ลูกค้า หรือรับคืนจากลูกค้า"],["Counting","IJ…","ปรับยอดจากการตรวจนับ (Counting journal)"],["Transaction","IJ…","Inventory journal: ปรับยอด, Scrap, Reject"],["Inventory status change","WK…","การเปลี่ยน status"],["Transfer","IJ…","การ Adjust stock"],["Transfer order receive / shipment","KTO…","การโอนย้าย stock"],["Weighted average inventory closing","—","ระบบสร้างเองตอนปิดงวดสินค้าคงคลัง"]]}],
- warn:["เลข KPD เดียวกันมี 2 ด้าน: Production line = ของที่เบิกเข้า Job · Production = ของที่ Job ผลิตออกมา"],
- check:["รู้ความต่างระหว่าง Deducted และ Sold","รู้ว่า Reserved ordered จองจาก PO ส่วน Reserved physical จองจาก Stock","แยก KPD ฝั่ง Production line กับ Production ได้"],
- quiz:[{q:"รายการเบิก RM เข้า Job ผลิตขึ้นสถานะ Sold แปลว่าอะไร",o:["RM ถูกขายให้ลูกค้า","ตัดแล้วและลงบัญชีแล้ว","ยังไม่ได้ตัด Stock"],a:1,w:"Sold เป็นสถานะทางบัญชี ใช้กับทุกเอกสาร ไม่ได้แปลว่าขาย"},{q:"KPD ที่ Reference เป็น Production line ต่างจาก Production อย่างไร",o:["Production line = ของเบิกเข้า Job · Production = สินค้าที่ผลิตเสร็จเข้า Stock","เหมือนกันทุกประการ","Production line = ส่งลูกค้า"],a:0,w:"เลข KPD เดียวกันมี 2 ด้าน ด้านเบิกเข้าและด้านรับออก"}],
- open:[]},
-
-{id:"l-junk",g:"A",t:"แก้ Junk Plan ไม่ให้ดึง RM และ PK เกินจริง",who:"MRP · Tip & Trick 04.12.2026",slides:12,
- src:"Tip & Trick การแก้ไข Junk Plan.pptx",
- one:"Junk Plan คือ Planned batch order ที่ระบบสร้างทั้งที่ไม่มีความต้องการจริง ทำให้เปิด PR/PO เกินจำเป็นและเกิด Inventory ค้างหรือ Write-off",
- steps:[["หาสาเหตุ","ดู 5 สาเหตุในตารางด้านล่างว่าเข้ากรณีใด"],["ปรับจำนวน","แก้ Planned batch order ให้เท่ายอดที่ขาดหรือยอดที่ใช้จริง"],["Approve","เปลี่ยน Status เป็น Approved ระบบจะยังเห็นว่า demand ถูก Cover"],["ลบ BOM & Route","ไม่มี BOM & Route = ไม่เกิด requirement RM & PK ระบบไม่ดึงวัตถุดิบเพิ่ม"],["ประสานแก้ต้นเหตุ","เช่น แจ้ง MKT ปรับจำนวน SO / ปรับ Job บรรจุกับ Job Bulk ให้สอดคล้อง"]],
- tables:[
-  {h:"5 สาเหตุของ Junk Plan",c:["#","สาเหตุ"],r:[["1","เปิด Job สั่งผลิตไม่ Cover requirement"],["2","ยอดผลิตไม่ครบตามที่สั่งผลิต"],["3","Journal เบิกตัวอย่างของ RD"],["4","Stock expire"],["5","Job expire"]]},
-  {h:"ตัวอย่างจริงในระบบ",c:["กรณี","ตัวเลข","สิ่งที่เกิด"],r:[
-   ["Ex.1 Job ไม่ Cover · Bulk 2HR1062","Job Bulk 486 kg · Job บรรจุต้องใช้ 486.17 kg","ขาดเพียงเศษ ระบบก็สร้าง Planned batch order และคำนวณ RM ตาม BOM"],
-   ["Ex.2 ยอดผลิตไม่ครบ · 1211NRP0016","SO 157,968 PC · ผลิตขาด −1,728 PC · ระบบสร้าง Planned batch 156,816 PC","แก้ชั่วคราว: ปรับเหลือ 1,728 PC · Approved · ไม่มี BOM & Route"],
-   ["Ex.3 Journal RD + Stock expire · Bulk 2AO1060","On-hand 598 kg หมดอายุ · RD เบิกตัวอย่าง 2 kg","ระบบสร้าง Planned batch 900 kg เต็ม Batch size เพื่อ Cover แค่ 2 kg"],
-   ["Ex.4 Job expire · 2AF1011","Job ค้างตั้งแต่ 05/2026 · Expired batch 06/06–20/06/2026","Job บรรจุกับ Job Bulk ไม่สอดคล้อง ต้องปรับให้ตรงทั้งจำนวนและวันที่"]]},
-  {h:"สรุปสิ่งที่ต้องทำ",c:["สาเหตุ","สิ่งที่ต้องทำ"],r:[["Job ไม่ Cover","ตรวจจำนวน Job Bulk ให้ Cover Job บรรจุก่อนปล่อยแผน"],["ยอดผลิตไม่ครบ","แจ้ง MKT ปรับจำนวน SO ระหว่างรอ ให้ปรับ Planned batch order = ยอดขาด และลบ BOM & Route"],["Journal RD / Stock expire","ปรับ Planned batch order = ยอดที่ใช้จริง และลบ BOM & Route"],["Job expire","ปรับ Job บรรจุกับ Job Bulk ให้สอดคล้องกัน ทั้งจำนวนและวันที่"]]}],
- warn:["หลักการเดียวกันทุกกรณี: Planned order ต้องเท่ากับความต้องการจริง","ผลกระทบของการลบ BOM & Route ทั้ง Batch size: ระบบจะนำ Planned order ที่ Approve junk plan ไว้ไปใช้คำนวณ plan ให้ demand ใหม่ แต่ไม่คำนวณ RM & PK จึงอาจทำให้ RM & PK ไม่พอกับ order ลูกค้าที่เข้ามาทีหลัง ให้ตามเช็กทุกครั้งที่มี demand ใหม่ใน Item เดียวกัน"],
- check:["ก่อนปล่อยแผน: Job Bulk Cover Job บรรจุครบ","Planned batch order ที่เป็น junk: จำนวน = ยอดจริง · Approved · ไม่มี BOM & Route","แจ้ง MKT ปรับ SO เมื่อยอดผลิตไม่ครบ","Job บรรจุกับ Job Bulk ตรงกันทั้งจำนวนและวันที่"],
- quiz:[{q:"Job Bulk 486 kg แต่ Job บรรจุต้องใช้ 486.17 kg ผลคืออะไร",o:["ไม่มีอะไรเกิดขึ้น","ระบบสร้าง Planned batch order และดึง RM ตาม Batch size","ระบบปรับ Job Bulk อัตโนมัติ"],a:1,w:"ขาดเพียง 0.17 kg ระบบก็สร้าง Planned batch order ขึ้นมาเติม"},{q:"ระหว่างรอ MKT ปรับ SO วิธีแก้เฉพาะหน้าคือข้อใด",o:["ลบ Planned batch order ทิ้ง","ปรับจำนวน = ยอดขาดจริง · Approved · ไม่มี BOM & Route","เพิ่ม Safety stock"],a:1,w:"ระบบยังเห็น SO ถูก Cover แต่ไม่ดึง RM & PK เพิ่ม"},{q:"2AO1060 ต้องการแค่ 2 kg (ตัวอย่างเบิก RD) ระบบสร้าง Planned batch กี่ kg",o:["2 kg","598 kg","900 kg"],a:2,w:"ระบบสร้างเต็ม Batch size 900 kg"}],
- open:[]},
 
 {id:"l-adjjob",g:"B",sg:"B1",t:"ปรับ Job ผลิตใน D365",who:"MPS",slides:14,
  src:"การปรับ Job ผลิตใน D365.pptx",
@@ -331,6 +290,48 @@ const L=[
  warn:["ต้องกด Request change ก่อนกด Edit","ถ้าต้องเปลี่ยนจำนวนหรือแบ่งรอบส่ง ให้ใช้ขั้นตอน Split PO"],
  check:["Confirmed receipt date ตรงกับที่ Supplier ยืนยัน","Submit Workflow แล้ว","สถานะ PO เป็น Confirmed"],
  quiz:[{q:"ลำดับที่ถูกต้อง",o:["Edit › Request change › Submit","Request change › Edit › Submit › Confirm","Submit › Edit › Confirm"],a:1,w:"Request change ก่อน Edit เสมอ"},{q:"Supplier ขอแบ่งส่ง 2 รอบ ควรใช้ขั้นตอนใด",o:["แก้ Due PO","Split PO","Add PO"],a:1,w:"การแบ่งรอบส่งใช้ Delivery schedule ในขั้นตอน Split PO"}],
+ open:[]},
+
+{id:"l-netreq",g:"B",sg:"B3",t:"อ่านหน้า Net Requirement: ระบบมอง Inventory อย่างไร",who:"MRP · Tip & Trick 04.12.2026",slides:7,
+ src:"Tip & Trick การคำนวณ Inventory ใน D365 ของ MMK.pptx",
+ one:"RM, PK, Semi, Bulk คำนวณระดับ Warehouse ส่วน FG คำนวณระดับ Inventory status และ SO / FC / แผนผลิต ผูกกับ status Available เสมอ",
+ steps:[["RM, PK, Semi, Bulk: ดูระดับ Warehouse","แผนผลิตมอง Stock ที่ WH100 ก่อน ถ้าไม่พอระบบ Gen plan transfer จาก WH200 (ตัวอย่างกล่อง 4PC2340939) ถ้า WH200 ไม่พออีกจะเสนอเป็น PO"],["FG: ดูระดับ Inventory status","ระบบแยกบรรทัดตาม status เช่น Available และ Hold (ตัวอย่าง 1201ABS0028: Hold มี On-hand 480 ชิ้น แต่ไม่มี Demand)"],["ดู Inventory blocking","Blocking = No เบิกใช้ได้ (11 status) · Blocking = Yes เบิกใช้ไม่ได้ (7 status)"],["เจอบรรทัด Inventory journal ติดลบ","Lot ที่เป็น Reject, Scrap, ShortPO ระบบสร้าง journal ติดลบเพื่อหักออกจาก On-hand ไม่ใช่ข้อมูลผิด"]],
+ tables:[
+  {h:"Inventory status 18 รายการ",c:["Blocking","จำนวน","Status"],r:[["No · เบิกใช้ได้","11","Available (ของดี) · Reserved (จองไปผลิต) · Hold (รอตัดสินใจ) · Reserved M (จองวัตถุดิบไปผลิต) · Hold-Exp (หมดอายุ) · Pre-order (พร้อมขาย จอง Pre-order) · Incoming (รับจากการซื้อ รอ QA) · PassWCon (พร้อมขาย/ใช้ แบบมีเงื่อนไข) · PD-Hold (ปัญหาหน้างาน รอ QA) · Rework (รอแก้ไข) · Reject-Exp (อายุ Package เกิน 5 ปี)"],["Yes · เบิกใช้ไม่ได้","7","Reject (ไม่ได้คุณภาพ) · Scrap (ห้ามเคลื่อนย้าย) · ShortPO (รอทำคืน CN จาก SUP) · GRADE-B · Stock-Diff · WIP (องค์ประกอบไม่ครบ) · Return (รับคืนจากลูกค้า)"]]},
+  {h:"ตัวอย่างการหัก Reject / Scrap / ShortPO (4PC2340939 · WH200)",c:["รายการ","จำนวน"],r:[["On-hand สะสม","4,813"],["Inventory journal (13/1/2026)","−13"],["Stock ที่ระบบนำไปคำนวณ","4,800"]]}],
+ warn:["ถ้าต้องดูว่า FG พอส่งหรือไม่ ให้ดูที่ status Available เป็นหลัก ส่วน Stock ใน status อื่น เช่น Hold ต้องติดตามแยกกับ QA"],
+ check:["RM/PK/Semi/Bulk ที่เก็บ 2 WH ตั้งเป็น Item coverage หรือ Item transfer แล้ว","FG: ตรวจที่บรรทัด Available","รู้ว่า status ใดมี Inventory blocking = Yes","เห็น journal ติดลบของ Reject/Scrap/ShortPO แล้วไม่ตกใจ"],
+ quiz:[{q:"FG 480 ชิ้นอยู่ใน status Hold ในหน้า Net Requirement จะถูกนำไปตัดกับ SO หรือไม่",o:["ถูกตัด เพราะเบิกได้","ไม่ถูกตัด เพราะ SO/FC/แผนผลิตผูกกับ Available เสมอ","ถูกตัดเฉพาะวันที่ครบกำหนด"],a:1,w:"SO, FC และแผนผลิตกำหนด Inventory status = Available เสมอ Stock status อื่นจึงไม่ถูกนำมาตัด"},{q:"4PC2340939 ที่ WH200 มี On-hand สะสม 4,813 และ journal −13 ระบบใช้ Stock กี่ชิ้นคำนวณ",o:["4,813","4,826","4,800"],a:2,w:"4,813 − 13 = 4,800"},{q:"WH100 ไม่พอ ระบบทำอะไร (เมื่อ Item ตั้ง Item coverage/transfer แล้ว)",o:["Gen planned transfer จาก WH200","เปิด PO ทันที","ไม่ทำอะไร"],a:0,w:"ถ้า WH200 ไม่พออีก จึงเสนอเป็น Purchase order"}],
+ open:[]},
+
+{id:"l-invtx",g:"B",sg:"B3",t:"อ่าน Inventory Transactions",who:"MRP · Tip & Trick",slides:4,
+ src:"Tip & Trick วิธีดู Inventory Transactions.pptx",
+ one:"สถานะ Sold และ Purchased เป็นสถานะทางบัญชี ไม่ได้แปลว่าขายหรือซื้อ ใช้กับทุกเอกสาร เช่น เบิกเข้าผลิตก็ขึ้น Sold",
+ steps:[["ดูคอลัมน์หลัก","Item number · Unit · Batch number · Reference · Number · Receipt / Issue · Quantity · Physical date / Financial date · Warehouse / Location / Inventory status · Modified by"],["อ่านสถานะ Receipt และ Issue","ดูตารางด้านล่างว่าอยู่ขั้นไหน: สั่ง รับ ตัด หรือลงบัญชี"],["ดู Reference + Number","บอกว่ารายการมาจากเอกสารต้นทางประเภทใด (PO, KPD, SO, IJ, WK, KTO)"]],
+ tables:[
+  {h:"Receipt (ของเข้า · Qty +)",c:["สถานะ","ความหมาย"],r:[["Ordered","มีเอกสารสั่งแล้ว ของยังไม่มา"],["Received","รับจริงแล้ว ยังไม่ลงบัญชี"],["Purchased","รับแล้ว และลงบัญชีแล้ว"]]},
+  {h:"Issue (ของออก · Qty −)",c:["สถานะ","ความหมาย"],r:[["On order","มีความต้องการ ยังไม่ได้จอง"],["Reserved ordered","จองจากของที่สั่งไว้ (จองจาก PO)"],["Reserved physical","จองจาก Stock ที่มีอยู่"],["Picked","หยิบของแล้ว"],["Deducted","ตัดจริงแล้ว ยังไม่ลงบัญชี"],["Sold","ตัดแล้ว และลงบัญชีแล้ว"]]},
+  {h:"Reference + Number",c:["Reference","Number","ความหมาย"],r:[["Purchase order","PO…","รับ RM/PK จาก Supplier หรือคืนของให้ Supplier"],["Production line","KPD…","เบิก RM/PK เข้า Job ผลิต (Picking list) หรือคืนจากไลน์"],["Production","KPD…","รับสินค้าที่ผลิตเสร็จเข้า Stock (Report as finished)"],["Sales order","SO…","ส่งสินค้าให้ลูกค้า หรือรับคืนจากลูกค้า"],["Counting","IJ…","ปรับยอดจากการตรวจนับ (Counting journal)"],["Transaction","IJ…","Inventory journal: ปรับยอด, Scrap, Reject"],["Inventory status change","WK…","การเปลี่ยน status"],["Transfer","IJ…","การ Adjust stock"],["Transfer order receive / shipment","KTO…","การโอนย้าย stock"],["Weighted average inventory closing","—","ระบบสร้างเองตอนปิดงวดสินค้าคงคลัง"]]}],
+ warn:["เลข KPD เดียวกันมี 2 ด้าน: Production line = ของที่เบิกเข้า Job · Production = ของที่ Job ผลิตออกมา"],
+ check:["รู้ความต่างระหว่าง Deducted และ Sold","รู้ว่า Reserved ordered จองจาก PO ส่วน Reserved physical จองจาก Stock","แยก KPD ฝั่ง Production line กับ Production ได้"],
+ quiz:[{q:"รายการเบิก RM เข้า Job ผลิตขึ้นสถานะ Sold แปลว่าอะไร",o:["RM ถูกขายให้ลูกค้า","ตัดแล้วและลงบัญชีแล้ว","ยังไม่ได้ตัด Stock"],a:1,w:"Sold เป็นสถานะทางบัญชี ใช้กับทุกเอกสาร ไม่ได้แปลว่าขาย"},{q:"KPD ที่ Reference เป็น Production line ต่างจาก Production อย่างไร",o:["Production line = ของเบิกเข้า Job · Production = สินค้าที่ผลิตเสร็จเข้า Stock","เหมือนกันทุกประการ","Production line = ส่งลูกค้า"],a:0,w:"เลข KPD เดียวกันมี 2 ด้าน ด้านเบิกเข้าและด้านรับออก"}],
+ open:[]},
+
+{id:"l-junk",g:"B",sg:"B3",t:"แก้ Junk Plan ไม่ให้ดึง RM และ PK เกินจริง",who:"MRP · Tip & Trick 04.12.2026",slides:12,
+ src:"Tip & Trick การแก้ไข Junk Plan.pptx",
+ one:"Junk Plan คือ Planned batch order ที่ระบบสร้างทั้งที่ไม่มีความต้องการจริง ทำให้เปิด PR/PO เกินจำเป็นและเกิด Inventory ค้างหรือ Write-off",
+ steps:[["หาสาเหตุ","ดู 5 สาเหตุในตารางด้านล่างว่าเข้ากรณีใด"],["ปรับจำนวน","แก้ Planned batch order ให้เท่ายอดที่ขาดหรือยอดที่ใช้จริง"],["Approve","เปลี่ยน Status เป็น Approved ระบบจะยังเห็นว่า demand ถูก Cover"],["ลบ BOM & Route","ไม่มี BOM & Route = ไม่เกิด requirement RM & PK ระบบไม่ดึงวัตถุดิบเพิ่ม"],["ประสานแก้ต้นเหตุ","เช่น แจ้ง MKT ปรับจำนวน SO / ปรับ Job บรรจุกับ Job Bulk ให้สอดคล้อง"]],
+ tables:[
+  {h:"5 สาเหตุของ Junk Plan",c:["#","สาเหตุ"],r:[["1","เปิด Job สั่งผลิตไม่ Cover requirement"],["2","ยอดผลิตไม่ครบตามที่สั่งผลิต"],["3","Journal เบิกตัวอย่างของ RD"],["4","Stock expire"],["5","Job expire"]]},
+  {h:"ตัวอย่างจริงในระบบ",c:["กรณี","ตัวเลข","สิ่งที่เกิด"],r:[
+   ["Ex.1 Job ไม่ Cover · Bulk 2HR1062","Job Bulk 486 kg · Job บรรจุต้องใช้ 486.17 kg","ขาดเพียงเศษ ระบบก็สร้าง Planned batch order และคำนวณ RM ตาม BOM"],
+   ["Ex.2 ยอดผลิตไม่ครบ · 1211NRP0016","SO 157,968 PC · ผลิตขาด −1,728 PC · ระบบสร้าง Planned batch 156,816 PC","แก้ชั่วคราว: ปรับเหลือ 1,728 PC · Approved · ไม่มี BOM & Route"],
+   ["Ex.3 Journal RD + Stock expire · Bulk 2AO1060","On-hand 598 kg หมดอายุ · RD เบิกตัวอย่าง 2 kg","ระบบสร้าง Planned batch 900 kg เต็ม Batch size เพื่อ Cover แค่ 2 kg"],
+   ["Ex.4 Job expire · 2AF1011","Job ค้างตั้งแต่ 05/2026 · Expired batch 06/06–20/06/2026","Job บรรจุกับ Job Bulk ไม่สอดคล้อง ต้องปรับให้ตรงทั้งจำนวนและวันที่"]]},
+  {h:"สรุปสิ่งที่ต้องทำ",c:["สาเหตุ","สิ่งที่ต้องทำ"],r:[["Job ไม่ Cover","ตรวจจำนวน Job Bulk ให้ Cover Job บรรจุก่อนปล่อยแผน"],["ยอดผลิตไม่ครบ","แจ้ง MKT ปรับจำนวน SO ระหว่างรอ ให้ปรับ Planned batch order = ยอดขาด และลบ BOM & Route"],["Journal RD / Stock expire","ปรับ Planned batch order = ยอดที่ใช้จริง และลบ BOM & Route"],["Job expire","ปรับ Job บรรจุกับ Job Bulk ให้สอดคล้องกัน ทั้งจำนวนและวันที่"]]}],
+ warn:["หลักการเดียวกันทุกกรณี: Planned order ต้องเท่ากับความต้องการจริง","ผลกระทบของการลบ BOM & Route ทั้ง Batch size: ระบบจะนำ Planned order ที่ Approve junk plan ไว้ไปใช้คำนวณ plan ให้ demand ใหม่ แต่ไม่คำนวณ RM & PK จึงอาจทำให้ RM & PK ไม่พอกับ order ลูกค้าที่เข้ามาทีหลัง ให้ตามเช็กทุกครั้งที่มี demand ใหม่ใน Item เดียวกัน"],
+ check:["ก่อนปล่อยแผน: Job Bulk Cover Job บรรจุครบ","Planned batch order ที่เป็น junk: จำนวน = ยอดจริง · Approved · ไม่มี BOM & Route","แจ้ง MKT ปรับ SO เมื่อยอดผลิตไม่ครบ","Job บรรจุกับ Job Bulk ตรงกันทั้งจำนวนและวันที่"],
+ quiz:[{q:"Job Bulk 486 kg แต่ Job บรรจุต้องใช้ 486.17 kg ผลคืออะไร",o:["ไม่มีอะไรเกิดขึ้น","ระบบสร้าง Planned batch order และดึง RM ตาม Batch size","ระบบปรับ Job Bulk อัตโนมัติ"],a:1,w:"ขาดเพียง 0.17 kg ระบบก็สร้าง Planned batch order ขึ้นมาเติม"},{q:"ระหว่างรอ MKT ปรับ SO วิธีแก้เฉพาะหน้าคือข้อใด",o:["ลบ Planned batch order ทิ้ง","ปรับจำนวน = ยอดขาดจริง · Approved · ไม่มี BOM & Route","เพิ่ม Safety stock"],a:1,w:"ระบบยังเห็น SO ถูก Cover แต่ไม่ดึง RM & PK เพิ่ม"},{q:"2AO1060 ต้องการแค่ 2 kg (ตัวอย่างเบิก RD) ระบบสร้าง Planned batch กี่ kg",o:["2 kg","598 kg","900 kg"],a:2,w:"ระบบสร้างเต็ม Batch size 900 kg"}],
  open:[]},
 
 {id:"l-mps",g:"C",t:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS",who:"MPS · PLN · PD",slides:32,
