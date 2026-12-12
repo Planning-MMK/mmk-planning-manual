@@ -139,6 +139,7 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 .origs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fff}
 .origs span{display:block;padding:6px 10px;font-size:13px;color:var(--muted)}
 [id^="s-"]{scroll-margin-top:72px}
+.vid{display:block;width:100%;max-width:960px;aspect-ratio:1280/646;background:#000;border-radius:10px;border:1px solid var(--line)}
 .toc{max-width:900px}
 .toc h1{font-size:30px;margin-bottom:6px}
 .toc .lead{color:var(--muted);margin:0 0 10px}
@@ -169,7 +170,7 @@ const GROUPS={
  D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"}
 };
 const L=[
-{id:"l-param",g:"A",t:"วิธีการกำหนด Coverage Groups",who:"MRP · W-PLN-001",slides:16,
+{id:"l-param",g:"A",t:"วิธีการกำหนด Coverage Groups",who:"MRP · W-PLN-001",slides:16,video:"v-param.mp4",
  src:"Planning Parameters — ตั้งค่า Coverage Group ใน D365 (W-PLN-001).pptx",
  one:"Coverage group คือชุดกติกาที่บอก MRP ว่าจะรวบความต้องการ ยอมรับ supply เร็ว-ช้า และเผื่อวันอย่างไร สร้างครั้งเดียว แล้วกำหนดให้ Item ทั้ง FG, RM, PK",
  steps:[["เปิดเมนู","Master planning › Setup › Coverage › Coverage groups"],["กด New","ปุ่ม New หรือ Alt+N ที่แถบเครื่องมือด้านบน"],["กรอกส่วนบน","Coverage group (รหัส ไม่เกิน 10 ตัวอักษร) · Name (ไม่เกิน 60 ตัวอักษร) · Calendar ตามปฏิทินบริษัท"],["ตั้งค่า 4 Tab","General · Other · Action · Delays"],["กำหนดที่ Item","Released products › เลือก Item › กดปุ่มดินสอที่คอลัมน์ Coverage group › เลือกกลุ่ม"]],
@@ -435,7 +436,7 @@ function home(){
   h+=`<div class="grp"><h2>${GROUPS[g].n}</h2><span>${GROUPS[g].d}</span></div>`;
   for(const P of parts(g)){if(P.s)h+=`<div class="grp sub"><h3>${esc(P.n)}</h3><span>${esc(P.d)}</span></div>`;h+=`<div class="cards">`;
   for(const l of P.ls)
-   h+=`<a class="card" href="#${l.id}"><span class="tag ${done[l.id]?"done":""}">${done[l.id]?"เรียนแล้ว":esc(l.who)}</span><b>${esc(l.t)}</b><small>${l.steps.length} ขั้นตอน · ทดสอบ ${l.quiz.length} ข้อ</small></a>`;
+   h+=`<a class="card" href="#${l.id}"><span class="tag ${done[l.id]?"done":""}">${done[l.id]?"เรียนแล้ว":esc(l.who)}</span><b>${esc(l.t)}</b><small>${l.video?"▶ มีวิดีโอ · ":""}${l.steps.length} ขั้นตอน · ทดสอบ ${l.quiz.length} ข้อ</small></a>`;
   h+=`</div>`;}
  }
  return h;
@@ -460,6 +461,7 @@ function bindTool(k){
 function lesson(l){
  const i=L.indexOf(l),p=L[i-1],n=L[i+1];
  let h=`<article class="lesson"><div class="eyebrow">${esc(gname(l))} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="src">ที่มา: <code>${esc(l.src)}</code> · ${l.slides} สไลด์</p><div class="key">${esc(l.one)}</div>`;
+ if(l.video)h+=`<h2 class="sec" id="s-video">วิดีโอสาธิต</h2><video class="vid" controls preload="metadata" playsinline src="${esc(l.video)}"></video>`;
  h+=`<h2 class="sec" id="s-orig">สไลด์ต้นฉบับ (${l.slides} สไลด์)</h2><p class="note">กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา</p><div class="origs">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=6" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
  if(l.tables.length)h+=`<h2 class="sec" id="s-tables">ตารางอ้างอิง</h2>`+l.tables.map(table).join("");
  if(l.tool)h+=toolHtml(l.tool);
@@ -489,7 +491,7 @@ function toc(){
   h+=`<h2 class="g">${GROUPS[g].n}</h2>`;
   for(const P of parts(g)){if(P.s)h+=`<h3 class="sg">${esc(P.n)}</h3>`;h+=`<ol>`;
   P.ls.forEach((l,k)=>{
-   const s=[["orig",`สไลด์ต้นฉบับ ${l.slides}`],["steps","สรุปขั้นตอน"]];
+   const s=[];if(l.video)s.push(["video","วิดีโอ"]);s.push(["orig",`สไลด์ต้นฉบับ ${l.slides}`],["steps","สรุปขั้นตอน"]);
    if(l.tables.length)s.push(["tables","ตารางอ้างอิง"]);
    if(l.warn.length)s.push(["warn","ข้อควรระวัง"]);
    s.push(["check","Checklist"],["quiz",`ทดสอบ ${l.quiz.length} ข้อ`]);
@@ -503,7 +505,7 @@ function toc(){
 let CUR=null;
 function route(){
  const raw=(location.hash||"#home").slice(1);
- const m=raw.match(/^(l-[a-z0-9]+)-(orig|steps|tables|warn|check|quiz|open)$/);
+ const m=raw.match(/^(l-[a-z0-9]+)-(video|orig|steps|tables|warn|check|quiz|open)$/);
  const id=m?m[1]:raw,sec=m?m[2]:null;const l=byId(id);
  $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
  if(l&&sec&&CUR===l.id&&document.getElementById("s-"+sec)){document.getElementById("s-"+sec).scrollIntoView();return}
