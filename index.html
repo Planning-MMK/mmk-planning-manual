@@ -34,6 +34,8 @@ button,select,input{font:inherit;color:inherit}
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1260px;margin:0 auto}
 nav{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto;padding:18px 12px 40px 16px;border-right:1px solid var(--line)}
 nav h3{font-size:13px;letter-spacing:.02em;color:var(--muted);margin:18px 8px 6px;font-weight:600}
+nav h4{font-size:12.5px;color:var(--accent);margin:10px 8px 4px 18px;font-weight:600}
+nav h4~a{padding-left:20px}
 nav a{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}
 nav a:hover{background:var(--accent-soft)}
 nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
@@ -71,6 +73,8 @@ main{padding:28px 24px 80px;min-width:0}
 .grp{margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .grp h2{font-size:21px}
 .grp span{color:var(--muted);font-size:14px}
+.grp.sub{margin:14px 0 8px;padding-left:12px;border-left:3px solid var(--accent)}
+.grp.sub h3{font-size:17px;color:var(--accent)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .card:hover{border-color:var(--accent)}
@@ -139,6 +143,7 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 .toc h1{font-size:30px;margin-bottom:6px}
 .toc .lead{color:var(--muted);margin:0 0 10px}
 .toc .g{margin:26px 0 8px;font-size:20px}
+.toc .sg{margin:14px 0 6px;font-size:16px;color:var(--accent)}
 .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .toc li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;align-items:baseline}
 .toc .no{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -156,10 +161,11 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 /* ---------- ข้อมูลบทเรียน (สรุปจาก PowerPoint ในโฟลเดอร์ Power Point) ---------- */
 const GROUPS={
  A:{n:"A · ตั้งค่าระบบและอ่านผล MRP",d:"เข้าใจว่า D365 คำนวณแผนและ Stock อย่างไร ก่อนลงมือแก้ข้อมูล"},
- B:{n:"B · Job ผลิตใน D365",d:"ปรับ แก้ ตรวจ Job และเปิด Job Rework (งานฝั่ง MPS / MRP)"},
- C:{n:"C · PO วัตถุดิบและบรรจุภัณฑ์",d:"เปิด เพิ่ม แบ่งรอบ และแก้วันส่งของ PO ใน D365"},
- D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"},
- E:{n:"E · คู่มือส่วนงาน MPS",d:"ภาพรวมการวางแผนผลิต: เครื่องจักร กำลังผลิต ตารางงาน และวิธีลงแผนในไฟล์ Daily Plan"}
+ B:{n:"B · คู่มือส่วนงาน MRP",d:"งาน Job ผลิตและ PO วัตถุดิบ/บรรจุภัณฑ์ใน D365",subs:{
+  B1:{n:"B1 · Job ผลิตใน D365",d:"ปรับ แก้ ตรวจ Job และเปิด Job Rework"},
+  B2:{n:"B2 · PO วัตถุดิบและบรรจุภัณฑ์",d:"เปิด เพิ่ม แบ่งรอบ และแก้วันส่งของ PO ใน D365"}}},
+ C:{n:"C · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"},
+ D:{n:"D · คู่มือส่วนงาน MPS",d:"ภาพรวมการวางแผนผลิต: เครื่องจักร กำลังผลิต ตารางงาน และวิธีลงแผนในไฟล์ Daily Plan"}
 };
 const L=[
 {id:"l-param",g:"A",t:"ตั้ง Coverage Group และ Planning Parameters",who:"MRP · W-PLN-001",slides:16,
@@ -235,7 +241,7 @@ const L=[
  quiz:[{q:"Job Bulk 486 kg แต่ Job บรรจุต้องใช้ 486.17 kg ผลคืออะไร",o:["ไม่มีอะไรเกิดขึ้น","ระบบสร้าง Planned batch order และดึง RM ตาม Batch size","ระบบปรับ Job Bulk อัตโนมัติ"],a:1,w:"ขาดเพียง 0.17 kg ระบบก็สร้าง Planned batch order ขึ้นมาเติม"},{q:"ระหว่างรอ MKT ปรับ SO วิธีแก้เฉพาะหน้าคือข้อใด",o:["ลบ Planned batch order ทิ้ง","ปรับจำนวน = ยอดขาดจริง · Approved · ไม่มี BOM & Route","เพิ่ม Safety stock"],a:1,w:"ระบบยังเห็น SO ถูก Cover แต่ไม่ดึง RM & PK เพิ่ม"},{q:"2AO1060 ต้องการแค่ 2 kg (ตัวอย่างเบิก RD) ระบบสร้าง Planned batch กี่ kg",o:["2 kg","598 kg","900 kg"],a:2,w:"ระบบสร้างเต็ม Batch size 900 kg"}],
  open:[]},
 
-{id:"l-adjjob",g:"B",t:"ปรับ Job ผลิตใน D365",who:"MPS",slides:14,
+{id:"l-adjjob",g:"B",sg:"B1",t:"ปรับ Job ผลิตใน D365",who:"MPS",slides:14,
  src:"การปรับ Job ผลิตใน D365.pptx",
  one:"4 งานที่ทำบ่อย: ปรับ Start date, แก้จำนวนสั่งผลิต, Split Job และแก้ไข Route ตัวอย่างในสไลด์ใช้ Job KPD260016368 (Item 6262PNC0018, 10,215 PC)",
  steps:[["ปรับ Start date","Production control › Production orders › All production orders › เลือก Job › Schedule › Schedule jobs › ใส่ Scheduling date (ตัวอย่างใช้ Forward from scheduling date) › OK"],["แก้จำนวนสั่งผลิต","Production order › Maintain › Edit in grid › แก้ Quantity (10,215 → 10,000) › Save › กด Estimate"],["Split Job","Production order › Maintain › Split › ใส่ Split quantity (ตัวอย่าง 5,000) › OK (10,000 → 5,000 + 5,000)"],["แก้ไข Route","Reset status กลับเป็น Created › เปิด Route › Functions › Copy › Copy from Item 6262PNC0018 Route 6262PNC0018R01 › Copy to KPD260016368 › Update route number = Yes › Setup Method = Replace › OK"]],
@@ -245,7 +251,7 @@ const L=[
  quiz:[{q:"หลัง Split Job ตัวเลขใดที่เปลี่ยน",o:["KPD เป็นเลขใหม่ ส่วน KMP ยังเป็นเลขเดิม","KMP เปลี่ยน KPD เหมือนเดิม","ไม่มีเลขใดเปลี่ยน"],a:0,w:"เกิด KPD ใหม่ แต่ Number / Reference KMP ยังเป็นเลขเดิมทั้ง 2 Job"},{q:"ก่อนแก้ไข Route ต้องทำอะไรก่อน",o:["กด Estimate","Reset status กลับเป็น Created","Split Job"],a:1,w:"ต้อง Reset status ก่อนเข้าไปแก้ Route"}],
  open:[]},
 
-{id:"l-estimate",g:"B",t:"ตรวจว่า Job ถูก Estimate หลังแก้ไขแล้ว",who:"MPS · MRP",slides:13,
+{id:"l-estimate",g:"B",sg:"B1",t:"ตรวจว่า Job ถูก Estimate หลังแก้ไขแล้ว",who:"MPS · MRP",slides:13,
  src:"วิธีการตรวจสอบการ Estimate Job ใน D365.pptx (และ Tip & Trick ฉบับสั้น)",
  one:"แก้ Job ทุกครั้งต้องกด Estimate ถ้าไม่กด ระบบยังคำนวณ Usage ตามคำสั่งผลิตเดิม ทำให้ RM & PK ที่เตรียมหรือสินค้าที่ผลิตขาดหรือเกิน",
  steps:[["เข้า All production orders","Production control › Production orders › All production orders"],["Insert column Estimated","จุด 3 จุดด้านขวา › Insert columns › กรอง Contains “estimate” › Apply"],["เลือก Field ให้ถูก","เลือก Estimated ชนิด Number แล้วกด Update (ในรายการมี 3 ตัว: Estimated Date, Estimated Number, CW estimated Number)"],["เทียบ Quantity กับ Estimated","Job น้อยดูในระบบได้เลย · Job มากให้ Export to Excel (คลิกขวาหัว Column › Export all rows › Download)"],["ตรวจด้วยสูตร","ในตัวอย่างใช้ =G2=E2 (ตำแหน่งคอลัมน์ขึ้นกับไฟล์) TRUE = ตรงกัน · FALSE = ไม่ตรง ต้องกด Estimate Job"]],
@@ -256,7 +262,7 @@ const L=[
  tool:null,
  open:["โจทย์ท้ายบทในสไลด์: Job KPD ที่ Status “Scheduled” มีค่า FALSE กี่รายการ ให้ใช้ไฟล์ Export จริงของวันนี้ กรอง Status = Scheduled แล้วนับแถว FALSE"]},
 
-{id:"l-usage",g:"B",t:"คำนวณ Material Usage ใน D365",who:"MRP",slides:4,
+{id:"l-usage",g:"B",sg:"B1",t:"คำนวณ Material Usage ใน D365",who:"MRP",slides:4,
  src:"วิธีคำนวณ Mat'l Usage ในระบบ D365.pptx",
  one:"สูตรของระบบ: Bulk usage, RM usage และ PK usage ขึ้นกับ Qty order, Quantity ÷ Perseries และ %Scrap ตามที่ตั้งใน BOM และ Route",
  steps:[["Bulk usage","Qty order × Quantity ÷ Perseries + %Scrap ÷ Unit conversion (ตามที่เขียนในสไลด์)"],["RM usage","(Bulk usage + %Scrap Mix) × (Quantity ÷ Perseries) + %Scrap"],["PK usage","Qty order × Quantity ÷ Perseries + %Scrap"],["ดู %Scrap Mix","Released products › Tab Engineer › Route"]],
@@ -267,7 +273,7 @@ const L=[
  quiz:[{q:"RM 3F200159 ใช้ 0.5 kg ต่อ Bulk 100 kg ต้องการ Bulk 6,136.55 kg ต้องใช้ RM กี่ kg",o:["30.68","306.83","3.07"],a:0,w:"6,136.55 × (0.5 ÷ 100) = 30.68 kg"},{q:"ค่า %Scrap Mix ดูได้จากที่ใด",o:["Net requirement","Released products › Tab Engineer › Route","Inventory transactions"],a:1,w:"ตามสไลด์: Release Product › Tab Engineer › Route"}],
  open:[]},
 
-{id:"l-rwfgjob",g:"B",t:"เปิด Job Rework FG ใน D365",who:"MPS",slides:20,
+{id:"l-rwfgjob",g:"B",sg:"B1",t:"เปิด Job Rework FG ใน D365",who:"MPS",slides:20,
  src:"ขั้นตอนการเปิด Job Rework FG ใน D365.pptx",
  one:"เปิด Batch order ของ Item ที่ Rework แล้ว Copy Route จาก Item Rework แบบ Replace จากนั้นแก้ Formula ให้เหลือเฉพาะรายการที่ใช้ ตัวอย่างใช้ Job KPD260022986 (Item 1204ABS0011, Qty 48)",
  steps:[["เปิด Batch order","All production orders › New batch order"],["กำหนดข้อมูลใน Create batch","Item ที่ Rework · Site = MMK · Warehouse = 100 · Inventory status = Available · Quantity อิงตาม Per series ใน BOM · Delivery · กด Create"],["ระบุข้อมูลใน Job","คลิก KPD No. › ดินสอพิมพ์โน้ตที่ Reference (Remark) และ Lot/MFG › ระบุ Cost Center ของแผนกที่ Rework (ตัวอย่าง MMK6140 Filling COS-D)"],["Route","Production details › Route › Functions › Copy › Item 1299XXX9999 (FG Rework – COS) หรือ 1199XXX9999 (FG Rework – HH) · Route number …REWO01 · Site MMK · Method = Replace › OK"],["Formula","เลือกเฉพาะรายการที่ใช้ Rework: ติ๊กรายการที่ไม่ใช้ แล้ว Delete · New เพื่อเพิ่ม Item · Cost Center · Warehouse 100 · Inventory status Available · Save แล้วแก้ Quantity ตาม BOM"],["Estimate และ Job Scheduling","กด Estimate › Job Scheduling (ตัวอย่าง Forward from scheduling date 26/11/2026) › กลับหน้าหลักกด Estimate อีก 1 ครั้ง"]],
@@ -277,7 +283,7 @@ const L=[
  quiz:[{q:"Copy Route ของ Job Rework FG ใช้ Method อะไร",o:["Add","Replace","Merge"],a:1,w:"Rework FG ใช้ Replace ส่วน Rework PK ใช้ Add"},{q:"Quantity ของ Job Rework FG กำหนดโดยยึดอะไร",o:["ยอดที่ลูกค้าสั่ง","Per series ใน BOM","Batch size ของ Bulk"],a:1,w:"ระบุ Quantity อิงตาม Per series ใน BOM"}],
  open:[]},
 
-{id:"l-rwpkjob",g:"B",t:"เปิด Job Rework PK ใน D365",who:"MPS",slides:18,
+{id:"l-rwpkjob",g:"B",sg:"B1",t:"เปิด Job Rework PK ใน D365",who:"MPS",slides:18,
  src:"ขั้นตอนการเปิด Job Rework PK ใน D365.pptx",
  one:"ตั้ง Rework batch = Yes คัดลอก Route แบบ Add ระบุจำนวนใน Reservation แล้ว Estimate ตัวอย่างใช้ Job KPD260022714 (Item 4PA2030018, Qty 100)",
  steps:[["เปิด Batch order","All production orders › New batch order"],["กำหนดข้อมูลใน Create batch","Item ที่ Rework · Rework batch = Yes · Site = MMK · Warehouse = 100 · Inventory status = Available · Quantity · Delivery · Create"],["ระบุข้อมูลใน Job","คลิก KPD No. › โน้ตที่ Reference และ Lot/MFG › Cost Center ของแผนกที่ Rework (เช่น MMK6141 Filling COS-Id, MMK6150 Filling Lip-D)"],["Route","Route › Functions › Copy › Item 4P9999999 · Route 4P9999999REWO01 · Method = Add · Update route number = No › OK แล้วกด Estimate 1 ครั้ง"],["Formula และ Reservation","Formula › Tab Inventory › Reservation › ระบุจำนวนที่ต้องการ (Site MMK, Warehouse 100, Available) › กลับหน้าหลักกด Estimate 1 ครั้ง"],["Job Scheduling","กำหนดวันที่ต้องการให้เริ่ม Rework (ตัวอย่าง Forward from scheduling date 24/11/2026)"]],
@@ -287,7 +293,7 @@ const L=[
  quiz:[{q:"Job Rework PK ต้องตั้งค่าใดตอน Create batch ที่ Rework FG ไม่ได้ระบุไว้ในสไลด์",o:["Rework batch = Yes","Scrap = 0","Route = Replace"],a:0,w:"สไลด์ Rework PK ระบุ Rework batch = Yes"},{q:"Estimate กี่ครั้งตามสไลด์ Rework PK",o:["ครั้งเดียวตอนท้าย","1 ครั้งหลัง Route และอีก 1 ครั้งหลัง Reservation","ไม่ต้อง Estimate"],a:1,w:"ตามจุดตรวจและข้อควรระวังของสไลด์"}],
  open:[]},
 
-{id:"l-onepo",g:"C",t:"เปิด PO RM และ PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
+{id:"l-onepo",g:"B",sg:"B2",t:"เปิด PO RM และ PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
  src:"การเปิด PO วัตถุดิบและบรรจุภัณฑ์กลุ่ม One Price (W-PLN-006).pptx",
  one:"ใช้กับการเปิด PO ซื้อ RM และ PK กลุ่ม One price เท่านั้น ผ่าน Planned purchase orders: ตรวจ › Approve › Firm › ตั้ง Orderer › Submit Workflow",
  steps:[["เข้าเมนู","Modules › Procurement and sourcing › Purchase orders › Planned purchase orders"],["กรองและตรวจแผน","Buyer group ที่ขึ้นต้น APL · Order date ตามช่วงที่ต้องการเปิด PO · Status = Unprocessed · ตรวจและแก้ Requirement quantity และ Delivery date ได้"],["Approve","เปลี่ยน Status เป็น Approved แล้วให้ผู้บังคับบัญชาติ๊กที่คอลัมน์ Planning manager reviewed"],["Firm เป็น PO","Firm › OK › Firming History ดูเลข PO › คลิกเลข PO"],["กำหนด Orderer","Tab Header › Orderer › Personnel number › Apply › Select › Save"],["Submit Workflow","Save › Workflow › Submit รอระบบประมวลผล › Submit อีกครั้งเพื่อส่งผู้มีอำนาจอนุมัติ"],["หลังอนุมัติ","ระบบส่งอีเมลแนบ PO (PDF) หา Supplier อัตโนมัติ"]],
@@ -297,7 +303,7 @@ const L=[
  quiz:[{q:"รวม Planned order เข้า PO เดียวได้สูงสุดกี่รายการ",o:["3","6","10"],a:1,w:"เลือกได้สูงสุด 6 รายการ ถ้าเกินระบบตัดเป็น PO ใหม่"},{q:"ก่อน Firm ต้องทำอะไรกับ Status และใครต้องติ๊ก",o:["Unprocessed › Approved และหัวหน้าติ๊ก Planning manager reviewed","เปลี่ยนเป็น Confirmed","ไม่ต้องทำอะไร"],a:0,w:"ตามขั้นตอน 5.3.6 และ 5.3.7"}],
  open:["เอกสารไม่อธิบายว่ากลุ่ม One price คืออะไรและ Item ใดอยู่ในกลุ่มนี้","รหัส Buyer group APL ไม่ระบุว่าแต่ละรหัสแทนใคร และไม่ระบุว่าใครเป็นผู้อนุมัติ","เอกสารอ้างถึง Memo อนุมัติ Flow การทำงานแต่ไม่ได้แนบ","เลขหัวข้อข้ามจาก 5.3.8 ไป 5.9 และหัวข้อย่อยของ 5.10 ใช้เลข 7.1 7.2","ไม่ระบุว่า 3 วันเป็นวันทำการหรือวันปฏิทิน"]},
 
-{id:"l-addpo",g:"C",t:"Add PR เข้า PO ที่เปิดแล้ว",who:"MRP",slides:10,
+{id:"l-addpo",g:"B",sg:"B2",t:"Add PR เข้า PO ที่เปิดแล้ว",who:"MRP",slides:10,
  src:"วิธีการ Add PO ใน D365.pptx",
  one:"เพิ่มจำนวนซื้อโดยนำ PR ที่ Approved แล้วเข้าไป Firm ใน PO เดิม ตัวอย่าง: PO26014059 มี 700 PC เพิ่ม PR KMP264843875 อีก 500 PC เป็น 1,200 PC",
  steps:[["Request change","เลือก PO › Tab Purchase order › Maintain › Request change"],["เลือก PR","Planned purchase orders › เลือก PR ที่ต้องการเปิดซื้อเพิ่ม › คลิก KMP No. (Status Approved)"],["Save และ Firm","ระบุ Purchase order number ของ PO เดิม › Save › Firm"],["Remark และ Submit","กลับ PO จะเห็น Line ใหม่ใต้ Line เดิม › Tab Header พิมพ์ Remark (วันที่และเหตุผล) › Workflow › Submit"],["คืนสถานะ PR","กลับหน้า PR แล้วเปลี่ยน Status กลับเป็น Unprocessed"]],
@@ -307,7 +313,7 @@ const L=[
  quiz:[{q:"หลัง Firm PR เข้า PO แล้ว ต้องทำอะไรกับ PR",o:["ลบ PR","เปลี่ยน Status กลับเป็น Unprocessed","ปล่อยไว้ที่ Approved"],a:1,w:"ขั้นที่ 5 ของสไลด์"},{q:"ลำดับที่ถูกต้องก่อน Firm",o:["Firm แล้วค่อย Save","Save แล้วค่อย Firm","ไม่ต้อง Save"],a:1,w:"ข้อควรระวัง: กด Save ก่อน Firm"}],
  open:[]},
 
-{id:"l-splitpo",g:"C",t:"Split PO แบ่งรอบส่งมอบ",who:"MRP",slides:15,
+{id:"l-splitpo",g:"B",sg:"B2",t:"Split PO แบ่งรอบส่งมอบ",who:"MRP",slides:15,
  src:"การ Split PO ใน D365.pptx",
  one:"แบ่ง Line ของ PO เป็นหลายรอบส่ง ตัวอย่าง: PO26012760 Item 4PL2217027 จำนวน 18,000 PC แบ่งเป็น 10,000 (4/1/2027) + 8,000 (1/3/2027)",
  steps:[["ระบุ PO","Procurement and sourcing › Purchase orders › Purchase order follow-up › Open purchase order lines กรอง Item number"],["Request change","เปิด PO › Tab Purchase order › Maintain › Request change (ปุ่มจะเป็นสีเทา และ PO เข้าโหมดแก้ไข)"],["Delivery schedule","เลือก Line ที่จะ Split › Purchase order line › กลุ่ม NEW › Delivery schedule"],["กำหนดจำนวน","แก้ Quantity ของ Line เดิมเป็นรอบแรก (10,000) › กด New เพิ่ม Line ยอดที่เหลือ (8,000) › ตรวจ TOTAL และ REMAINING ที่ Summary"],["ใส่ Confirmed receipt date","Line ใหม่ใส่วันที่ Supplier ยืนยัน (1/3/2027) · Line แรกคงวันเดิม (4/1/2027) › OK"],["Workflow Submit","Workflow › Submit"],["ใส่ Comment","เหตุผลที่ Split › Submit (ระบบแจ้ง Operation completed)"],["Confirm PO","รอ Approved › Purchase › Actions › Confirm สถานะเป็น Confirmed"]],
@@ -317,7 +323,7 @@ const L=[
  quiz:[{q:"ตอนใส่ Line แรก 10,000 ช่อง REMAINING ควรแสดงเท่าไรสำหรับ PO 18,000",o:["8,000","10,000","18,000"],a:0,w:"REMAINING = ยอดที่ยังไม่ได้แบ่ง = 18,000 − 10,000 = 8,000"},{q:"Total Sum 36,000 ในหน้า PO หมายความว่าอย่างไร",o:["Split ผิด ยอดเพิ่มเป็นสองเท่า","นับรวม Line เดิม 18,000 ด้วย ยอดรอรับจริง 10,000 + 8,000","Supplier ส่งเพิ่ม"],a:1,w:"ให้ดูที่ Deliver remainder ไม่ใช่ Sum"}],
  open:[]},
 
-{id:"l-duepo",g:"C",t:"แก้วันส่งของ (Due) ใน PO",who:"MRP",slides:9,
+{id:"l-duepo",g:"B",sg:"B2",t:"แก้วันส่งของ (Due) ใน PO",who:"MRP",slides:9,
  src:"การแก้ไข Due PO ใน D365.pptx",
  one:"เปลี่ยน Confirmed receipt date ตามที่ Supplier ยืนยันใหม่ ตัวอย่าง PO26012012 (VK1000016) 2 Line วันที่เดิม 3/12/2026",
  steps:[["ระบุ PO","Open purchase order lines › กรอง Item number › คลิก PO No."],["Request change","Tab Purchase order › Maintain › Request change"],["Edit วันที่","กด Edit (ปุ่ม Request change เป็นสีเทาแล้ว) › แก้ Confirmed receipt date ของ Line ที่ต้องการ"],["Workflow","Workflow › Submit"],["Confirm","Tab Purchase › Actions › Confirm สถานะเป็น Confirmed = เสร็จ"]],
@@ -327,7 +333,7 @@ const L=[
  quiz:[{q:"ลำดับที่ถูกต้อง",o:["Edit › Request change › Submit","Request change › Edit › Submit › Confirm","Submit › Edit › Confirm"],a:1,w:"Request change ก่อน Edit เสมอ"},{q:"Supplier ขอแบ่งส่ง 2 รอบ ควรใช้ขั้นตอนใด",o:["แก้ Due PO","Split PO","Add PO"],a:1,w:"การแบ่งรอบส่งใช้ Delivery schedule ในขั้นตอน Split PO"}],
  open:[]},
 
-{id:"l-rwfgflow",g:"D",t:"Flow Rework FG: 4 กรณีและหน้าที่ของแต่ละฝ่าย",who:"MPS · MRP · WH · QA · MKT",slides:12,
+{id:"l-rwfgflow",g:"C",t:"Flow Rework FG: 4 กรณีและหน้าที่ของแต่ละฝ่าย",who:"MPS · MRP · WH · QA · MKT",slides:12,
  src:"Flow Rework FG — 4 กรณีและขั้นตอนของแต่ละฝ่าย.pptx",
  one:"เริ่มด้วยการถามว่าเป็นกรณีใดใน 4 กรณี Planning เปิด Job Rework เฉพาะกรณี 2, 3 และกรณี 4 ที่ QA สรุปว่าส่งลูกค้าได้และ PD แจ้ง",
  steps:[["กรณี 1 · FG รอ Order","รอยิงหน้าประเทศ ไม่ต้อง Rework จัดเก็บ FG รอ Order"],["กรณี 2 · FG เปลี่ยนหน้าประเทศ","PLN เปิด Job Rework › ผลิตดำเนินการ (PLN ใส่งานลง Daily Plan)"],["กรณี 3 · พบสินค้าชำรุดใน WH","WH แจ้งหน่วยงานที่เกี่ยวข้อง › PLN เปิด Job Rework › ผลิตดำเนินการ ถ้าเร่งด่วน PLN ต้องแจ้งผลิตว่าใช้คนจากไลน์ไหน"],["กรณี 4 · สินค้าเคลมจากลูกค้า (รับคืน)","MKT แจ้ง QA › WHB รับสินค้าคืน › MKT ทำ RMA › WHB Confirm รับ Stock เข้าระบบ › QA ตรวจสอบและสรุป Action"],["กรณี 4 · หลัง QA ตรวจสอบ","ส่งลูกค้าได้ → PD แจ้ง PLN เปิด Job Rework › PD Rework › จบ · ส่งไม่ได้ → QA Reject ในระบบ › จบ"]],
@@ -339,7 +345,7 @@ const L=[
  quiz:[{q:"กรณี 4 (สินค้าเคลม) Planning เปิด Job Rework เมื่อใด",o:["ทันทีที่ MKT แจ้ง QA","เมื่อ QA สรุปว่าส่งลูกค้าได้ และ PD แจ้ง PLN","เมื่อ WHB รับสินค้าคืน"],a:1,w:"ถ้าส่งไม่ได้ QA Reject ในระบบ ไม่ต้องเปิด Job"},{q:"กรณี 1 (FG รอ Order) Planning ต้องทำอะไร",o:["เปิด Job Rework","ไม่ต้อง Rework เก็บรอ Order","ส่งคืนผลิต"],a:1,w:"ไม่ต้อง Rework จัดเก็บรอ Order และรอระบุหน้าประเทศ"},{q:"Flow ใหม่แก้ Shipping Mark ต่างจากเดิมที่จุดใด",o:["สินค้าต้องส่งกลับแผนกผลิตและเปิด Job Rework","ไม่ต้องแจ้ง WH","ไม่ต้องเปิด Job"],a:0,w:"Flow เดิมแก้ที่ WH โดยไม่ส่งกลับผลิต"}],
  open:["กรณีที่ 4: อีเมลระบุ “รอสรุป” แต่ไฟล์ Excel และ Flow Chart มีขั้นตอนครบ ควรยืนยันว่าฉบับไหนล่าสุด","กรณี 1 และ 3 ใช้ WH ใน Excel แต่ใช้ WHB ในอีเมล","ข้อความท้ายของ Flow ใหม่ในอีเมลอ่านไม่ชัด (คาดว่าเป็นการขนไปคลังบางกระดี่) ควรยืนยันกับผู้ส่ง","ไม่ระบุผู้รับผิดชอบรายบุคคลและกำหนดเสร็จ"]},
 
-{id:"l-cancel",g:"D",t:"ยกเลิก Job KPD หลังชั่งสารแล้ว",who:"MPS · MRP · ห้องชั่งสาร",slides:9,
+{id:"l-cancel",g:"C",t:"ยกเลิก Job KPD หลังชั่งสารแล้ว",who:"MPS · MRP · ห้องชั่งสาร",slides:9,
  src:"Flow ยกเลิก Job KPD หลังชั่งสารแล้ว.pptx",
  one:"เมื่อ Job ถูกยกเลิกหลังชั่งสารหรือกด Start แล้ว ต้องทำ 5 ขั้นตอนตามลำดับ ขั้น 1–3 ให้เสร็จภายในวันที่แจ้ง ขั้น 4–5 ภายใน 7 วัน (อัปเดต 25/9/2026)",
  steps:[["PLN + ห้องชั่งสาร: Unpick RM","PLN ส่งอีเมลแจ้ง Unpick RM · ห้องชั่งสารถอยสถานะ Started › Release"],["QAR + IT: ลบ KQL และข้อมูลระบบ","เมื่อ Job เป็น Release: PLN แจ้ง QAR ลบ KQL และแจ้ง IT ลบข้อมูลระบบชั่งสาร / MMK System (Job BOM)"],["PDC: ลบเลข Batch","ลบเลข Batch ของ Job KPD"],["PLN: ถอยสถานะและลบ Job","ถอย Release › Create แล้วลบ Job KPD"],["PDC: คืนของจริง","คืนของจริงให้ห้องชั่งสาร"]],
@@ -352,7 +358,7 @@ const L=[
  quiz:[{q:"ขั้นที่ 4 และ 5 (ถอยสถานะ/ลบ Job และคืนของจริง) ต้องเสร็จภายในกี่วัน",o:["ภายในวันที่แจ้ง","ภายใน 7 วัน","ภายใน 14 วัน"],a:1,w:"ขั้น 1–3 ภายในวันที่แจ้ง · ขั้น 4–5 ภายใน 7 วัน"},{q:"RM ที่ชั่งแล้วแต่ไม่ได้ผสมเกิน 7 วัน ต้องทำอย่างไร",o:["ใช้ต่อได้ทันที","แจ้ง QAR ตรวจคุณภาพซ้ำ","ทำลายทิ้งทันที"],a:1,w:"ตามข้อควรระวังของสไลด์"}],
  open:[]},
 
-{id:"l-kol",g:"D",t:"กระบวนการผลิตสินค้า KOL / KOC / Influencer",who:"MRP · MPS · MKT · QA · NPD",slides:11,
+{id:"l-kol",g:"C",t:"กระบวนการผลิตสินค้า KOL / KOC / Influencer",who:"MRP · MPS · MKT · QA · NPD",slides:11,
  src:"กระบวนการผลิตสินค้า KOL KOC Influencer.pptx",
  one:"MKT แจ้งความต้องการตั้งแต่ Timeline (จำนวนและวันที่) Planning เปิด Job Bulk / Plant Trial และ Job FG เผื่อ Sample ให้ QA และแจ้งยอดของเหลือให้ MKT เบิกออก",
  steps:[["MKT Key Journal for KOL","คีย์ Bulk + FG เข้าสมุดเบิกสำหรับ KOL (บัญชีเพิ่มให้แล้ว) พร้อม Demand · KOL ต้องการสินค้าก่อนส่งของจริงประมาณ 1 เดือน · NPD นัด Follow อย่างน้อย 2 สัปดาห์ก่อนวันทำ KOL จริง"],["PLN เปิด Job Bulk for KOL / Plant Trial","มี Bulk จาก Plant Trial → ใช้บรรจุ · ไม่มี → PLN ออก Job PDC Mix Support (กำหนด Batch Size และถังผสมเป็นรายกรณี)"],["PK incoming + QA Sample","ตามปกติ"],["PLN เปิด Job FG for KOL","ออกเหมือน FG ปกติ ปรับรายการส่วนประกอบ (Add) ให้ตรงตามความต้องการของ KOL แต่ละราย"],["Production Sample for KOL","PDC Mix / PDC Fill"],["MKT เบิก FG for KOL ออกทั้งหมด","PLN แจ้งยอดของเหลือให้ MKT เมื่อผลิตเสร็จ"]],
@@ -365,7 +371,7 @@ const L=[
  quiz:[{q:"QA สุ่ม FG กี่ชิ้นต่อ Batch Bulk และ Planning ต้องทำอย่างไร",o:["2 ชิ้น และเผื่อไว้ให้เพราะไม่ขึ้นในระบบ","5 ชิ้น และไม่ต้องเผื่อ","ไม่มีการสุ่ม"],a:0,w:"QA สุ่ม FG 2 ชิ้น/Batch Bulk PLN เผื่อให้เพราะไม่ขึ้นในระบบ"},{q:"PK มี 60 ชิ้น QA ตัด Sample กี่ชิ้น",o:["3","5","2"],a:1,w:"51 ชิ้นขึ้นไป = 5 ชิ้น (20–50 = 3 ชิ้น)"},{q:"ใครต้องเบิก FG/PK for KOL ออกจากคลังทั้งหมดเมื่อผลิตเสร็จ",o:["PLN","MKT","QA"],a:1,w:"PLN แจ้งยอดของเหลือ MKT เบิกออกทั้งหมด"}],
  open:["QA ถาม RM ที่ไม่มี COA กรณีเร่งด่วน: รอสรุปจาก QAR","% Loss ของ KOL: ให้ IE แจ้งจำนวนผ่านประชุม KOL หรือ Timeline (สไลด์ไม่ได้ระบุตัวเลข)"]},
 
-{id:"l-blend",g:"D",t:"เกณฑ์การ Blending น้ำยาเก่า",who:"MPS · MRP · QAR",slides:3,
+{id:"l-blend",g:"C",t:"เกณฑ์การ Blending น้ำยาเก่า",who:"MPS · MRP · QAR",slides:3,
  src:"เกณฑ์การ Blending น้ำยาเก่า.pptx",
  one:"อัตราส่วนสูงสุดที่ผสมน้ำยาเก่าได้ ขึ้นกับผลตรวจและอายุการเก็บ ทุกกรณีต้องมีใบ Deviation ไม่ต้องทำ Protocol และเขียนวิธีเพิ่มใน Batch card ได้ทันที",
  steps:[["ดูผลตรวจน้ำยาเก่า","ผ่านปกติ / Conditional approve หรือไม่ผ่านเรื่องสี กลิ่น หรือไม่ผ่านเรื่องเนื้อ และ Viscosity (งาน Emulsion)"],["ดูอายุการเก็บ","น้อยกว่า 6 เดือน · 6–12 เดือน · 12–24 เดือน"],["เลือกอัตราส่วนตามตาราง","ใช้ตารางด้านล่างหรือเครื่องมือเช็กอัตราส่วน"],["ทำเอกสาร","ใบ Deviation ทุกกรณี · เขียนวิธีเพิ่มใน Batch card"]],
@@ -376,7 +382,7 @@ const L=[
  quiz:[{q:"น้ำยาเก่าผ่านปกติ เก็บมา 8 เดือน ผสมได้ไม่เกินกี่ %",o:["20%","10%","5%"],a:1,w:"6–12 เดือน ไม่ควรเกิน 10% และต้องมีใบ Deviation"},{q:"ข้อใดไม่ต้องทำเมื่อ Blending ตามเกณฑ์นี้",o:["ใบ Deviation","Protocol","เขียนวิธีใน Batch card"],a:1,w:"ทั้งข้อ 1–5 ไม่ต้องทำ Protocol"}],
  open:[]},
 
-{id:"l-mps",g:"E",t:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS",who:"MPS · PLN · PD",slides:32,
+{id:"l-mps",g:"D",t:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS",who:"MPS · PLN · PD",slides:32,
  src:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS Rev.00.pptx",
  one:"MPS วางแผนผลิต 2 โรงงาน (COSMETIC และ HOUSEHOLD) โดยโหลด Production Orders จาก D365 วางลงไฟล์ Daily Plan บน Google Drive เช็ค Job ที่ยังไม่ลงแผนที่ Sheet chk แล้วลง Job KPD ตามไลน์และวัน พร้อมจับคู่ Job BULK กับ Job FG ก่อนประชุมแผนกับ PLN และ PD",
  steps:[["โหลด Production Orders จาก D365","เข้าด้วยบัญชีที่มีสิทธิ์โหลดข้อมูล · Production control › Inquiries and reports › Production › Batch order overview · กดปุ่มมุมขวาบน เลือก Production orders เพื่อได้ไฟล์ Excel"],["วางข้อมูลใน Sheet KPD Job Order","เปิดไฟล์ Daily Plan ของแผนกนั้น (COS Mixing, COS Filling, HH Mixing, HH Filling) ล็อกอินด้วยบัญชีที่มีสิทธิ์วางแผนผลิต วางข้อมูลที่ช่อง A4"],["Filter Sheet chk หา Job ที่ยังไม่ลงแผน","กรอง Column U (กลุ่มงาน) · K (เดือน) · L (สัปดาห์) · E (Line) แล้วเลือก Column W เป็นช่องว่าง = ยังไม่ลงแผน"],["ลง Job KPD และยอดผลิตที่ Sheet Line Auto","Copy เลข Job KPD จาก Column B วางที่ Column G บรรทัดที่ 1 · พิมพ์ยอดสั่งผลิตที่ Column P · ชั่วโมงทำงาน Column AA + AB รวมไม่เกิน 10.5 ชม. ถ้าเกินให้ลง Job ต่อที่บรรทัดที่ 4"],["จับคู่ Job BULK กับ Job FG","Copy รหัส BULK ที่ Column J › D365 All production order › ใส่รหัส BULK ที่ Item แล้วกด Net requirements › ดูว่า Job KPD ใช้ Bulk กี่ กก. › วางเลข Job KPD ของ Bulk ที่ Column J บรรทัดที่ 1 ในแผนผลิต"],["เตรียมแผนประชุมและติดตามการผลิต","เตรียมแผนประชุมกับ MRP และ PD ตามลำดับ · ติดตามจากแผนกผลิตโดยตรง หรือที่ D365 Production control › Production orders › All production orders"]],
@@ -404,12 +410,15 @@ let done={};try{done=JSON.parse(S.get("pl-done")||"{}")}catch(e){done={}}
 const byId=id=>L.find(l=>l.id===id);
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
+const parts=g=>{const G=GROUPS[g];return G.subs?Object.keys(G.subs).map(s=>({s,n:G.subs[s].n,d:G.subs[s].d,ls:L.filter(x=>x.g===g&&x.sg===s)})):[{s:null,ls:L.filter(x=>x.g===g)}]};
+const gname=l=>GROUPS[l.g].n+(l.sg?" · "+GROUPS[l.g].subs[l.sg].n:"");
 function buildNav(cur){
  let h="";
  for(const g of Object.keys(GROUPS)){
   h+=`<h3>${GROUPS[g].n}</h3>`;
-  for(const l of L.filter(x=>x.g===g))
-   h+=`<a href="#${l.id}" class="${done[l.id]?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="dot">${done[l.id]?"✓":""}</span><span>${esc(l.t)}</span></a>`;
+  for(const P of parts(g)){if(P.s)h+=`<h4>${esc(P.n)}</h4>`;
+  for(const l of P.ls)
+   h+=`<a href="#${l.id}" class="${done[l.id]?"done":""}" ${l.id===cur?'aria-current="page"':""}><span class="dot">${done[l.id]?"✓":""}</span><span>${esc(l.t)}</span></a>`;}
  }
  $("#nav").innerHTML=`<a href="#home" ${cur==="home"?'aria-current="page"':""} style="font-weight:600">หน้าแรก · ภาพรวมบทเรียน</a><a href="#toc" ${cur==="toc"?'aria-current="page"':""} style="font-weight:600">สารบัญ</a>`+h;
  const n=Object.keys(done).filter(k=>done[k]).length;
@@ -419,10 +428,11 @@ function home(){
  const n=Object.keys(done).filter(k=>done[k]).length;
  let h=`<section class="hero"><h1>Manual For Planning-MMK</h1><p>รวมสื่อสอนจาก PowerPoint ของแผนกวางแผน จัดเป็น ${L.length} บทเรียน แต่ละบทมีขั้นตอน ตารางตัวเลข ข้อควรระวัง Checklist และแบบทดสอบสั้น ๆ</p><p>เนื้อหามาจากสไลด์ต้นฉบับเท่านั้น จุดที่สไลด์ยังไม่ชัดหรือขัดกันแยกไว้ในกล่อง “ประเด็นที่ควรยืนยัน” ท้ายแต่ละบท</p><p><a class="btn" href="#toc" style="text-decoration:none;display:inline-block">เปิดสารบัญ</a></p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${n}"><i style="width:${n/L.length*100}%"></i></div></section>`;
  for(const g of Object.keys(GROUPS)){
-  h+=`<div class="grp"><h2>${GROUPS[g].n}</h2><span>${GROUPS[g].d}</span></div><div class="cards">`;
-  for(const l of L.filter(x=>x.g===g))
+  h+=`<div class="grp"><h2>${GROUPS[g].n}</h2><span>${GROUPS[g].d}</span></div>`;
+  for(const P of parts(g)){if(P.s)h+=`<div class="grp sub"><h3>${esc(P.n)}</h3><span>${esc(P.d)}</span></div>`;h+=`<div class="cards">`;
+  for(const l of P.ls)
    h+=`<a class="card" href="#${l.id}"><span class="tag ${done[l.id]?"done":""}">${done[l.id]?"เรียนแล้ว":esc(l.who)}</span><b>${esc(l.t)}</b><small>${l.steps.length} ขั้นตอน · ทดสอบ ${l.quiz.length} ข้อ</small></a>`;
-  h+=`</div>`;
+  h+=`</div>`;}
  }
  return h;
 }
@@ -445,7 +455,7 @@ function bindTool(k){
 }
 function lesson(l){
  const i=L.indexOf(l),p=L[i-1],n=L[i+1];
- let h=`<article class="lesson"><div class="eyebrow">${GROUPS[l.g].n} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="src">ที่มา: <code>${esc(l.src)}</code> · ${l.slides} สไลด์</p><div class="key">${esc(l.one)}</div>`;
+ let h=`<article class="lesson"><div class="eyebrow">${esc(gname(l))} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="src">ที่มา: <code>${esc(l.src)}</code> · ${l.slides} สไลด์</p><div class="key">${esc(l.one)}</div>`;
  h+=`<h2 class="sec" id="s-orig">สไลด์ต้นฉบับ (${l.slides} สไลด์)</h2><p class="note">กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา</p><div class="origs">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=6" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
  if(l.tables.length)h+=`<h2 class="sec" id="s-tables">ตารางอ้างอิง</h2>`+l.tables.map(table).join("");
  if(l.tool)h+=toolHtml(l.tool);
@@ -472,16 +482,17 @@ function bindLesson(l){
 function toc(){
  let h=`<section class="toc"><h1>สารบัญ</h1><p class="lead">กดชื่อบทเพื่อเปิดบทเรียน หรือกดหัวข้อย่อยเพื่อข้ามไปส่วนนั้นโดยตรง</p>`;
  for(const g of Object.keys(GROUPS)){
-  h+=`<h2 class="g">${GROUPS[g].n}</h2><ol>`;
-  L.filter(x=>x.g===g).forEach((l,k)=>{
+  h+=`<h2 class="g">${GROUPS[g].n}</h2>`;
+  for(const P of parts(g)){if(P.s)h+=`<h3 class="sg">${esc(P.n)}</h3>`;h+=`<ol>`;
+  P.ls.forEach((l,k)=>{
    const s=[["orig",`สไลด์ต้นฉบับ ${l.slides}`],["steps","สรุปขั้นตอน"]];
    if(l.tables.length)s.push(["tables","ตารางอ้างอิง"]);
    if(l.warn.length)s.push(["warn","ข้อควรระวัง"]);
    s.push(["check","Checklist"],["quiz",`ทดสอบ ${l.quiz.length} ข้อ`]);
    if(l.open.length)s.push(["open","ประเด็นที่ควรยืนยัน"]);
-   h+=`<li><span class="no">${g}${k+1}</span><span><a class="t" href="#${l.id}">${esc(l.t)}</a>${done[l.id]?'<span class="ok">✓ เรียนแล้ว</span>':""}</span><span class="sub">${s.map(x=>`<a href="#${l.id}-${x[0]}">${x[1]}</a>`).join("")}</span></li>`;
+   h+=`<li><span class="no">${P.s?P.s+"."+(k+1):g+(k+1)}</span><span><a class="t" href="#${l.id}">${esc(l.t)}</a>${done[l.id]?'<span class="ok">✓ เรียนแล้ว</span>':""}</span><span class="sub">${s.map(x=>`<a href="#${l.id}-${x[0]}">${x[1]}</a>`).join("")}</span></li>`;
   });
-  h+=`</ol>`;
+  h+=`</ol>`;}
  }
  return h+`</section>`;
 }
@@ -536,7 +547,7 @@ route();
 let SL=[],SI=0,starts={},MODE="orig";
 function slidesOf(l){
  const o=[],wrap=h=>`<div class="slide">${h}</div>`;
- o.push(wrap(`<div class="eyebrow">${esc(GROUPS[l.g].n)} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="lead">${esc(l.one)}</p><small>ที่มา: ${esc(l.src)}</small>`));
+ o.push(wrap(`<div class="eyebrow">${esc(gname(l))} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="lead">${esc(l.one)}</p><small>ที่มา: ${esc(l.src)}</small>`));
  const nS=Math.ceil(l.steps.length/3);
  for(let i=0;i<l.steps.length;i+=3){
   o.push(wrap(`<h2>ขั้นตอน${nS>1?` (${i/3+1}/${nS})`:""}</h2><ol class="steps" style="counter-reset:s ${i}">${l.steps.slice(i,i+3).map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`));
