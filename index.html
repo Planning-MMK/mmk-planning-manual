@@ -136,6 +136,7 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 .origs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
 .origs button{flex:none;width:min(78%,420px);scroll-snap-align:start;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:0;cursor:pointer;overflow:hidden;text-align:left;min-width:0}
 .origs button:hover{border-color:var(--accent)}
+.origs.one button{width:100%}
 .origs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fff}
 .origs span{display:block;padding:6px 10px;font-size:13px;color:var(--muted)}
 [id^="s-"]{scroll-margin-top:72px}
@@ -161,6 +162,7 @@ details.open ul{margin:8px 0 0;padding-left:20px}
 <script>
 /* ---------- ข้อมูลบทเรียน (สรุปจาก PowerPoint ในโฟลเดอร์ Power Point) ---------- */
 const GROUPS={
+ F:{n:"Flow การทำงานของ Planning",d:"ภาพรวมการทำงานตั้งแต่รับ SO จนถึง Confirm กำหนดส่งให้ลูกค้า"},
  A:{n:"A · ตั้งค่าระบบและอ่านผล MRP",d:"เข้าใจว่า D365 คำนวณแผนและ Stock อย่างไร ก่อนลงมือแก้ข้อมูล"},
  B:{n:"B · คู่มือส่วนงาน MRP",d:"งาน Job ผลิต, PO วัตถุดิบ/บรรจุภัณฑ์ และ Tips & Tricks ใน D365",subs:{
   B1:{n:"B1 · Job ผลิตใน D365",d:"ปรับ แก้ ตรวจ Job และเปิด Job Rework"},
@@ -170,6 +172,16 @@ const GROUPS={
  D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"}
 };
 const L=[
+{id:"l-flow",g:"F",t:"Flow การทำงานของ Planning: จากรับ SO ถึง Confirm ลูกค้า",who:"MKT · MRP PK · MRP RM · MPS",slides:1,
+ src:"Flow การทำงาน Planning MPS MRP.png",
+ one:"MKT ส่ง SO ให้ MRP PK เช็ค MOQ แล้วเปิด Job เช็คความพร้อม PK และส่ง Job ให้ MRP RM เช็ค RM จากนั้นปรับ Start Date ตามความพร้อม PK + RM ให้ MPS ลง Daily Plan และ Confirm กำหนดส่งกลับ MKT ภายใน 5 วันทำการ",
+ steps:[["MKT ส่ง SO ให้ Planning","MRP Packaging เป็นผู้รับ SO จาก MKT"],["MRP PK เช็คว่า SO ตรง MOQ หรือไม่","ไม่ตรง: ส่งกลับให้ MKT พิจารณา แล้ว MKT ส่ง SO ใหม่ · ตรง: ไปขั้นถัดไป"],["เปิด Job และเช็คความพร้อม Packaging","MRP PK เปิด Job แล้วส่ง Job ให้ MRP RM"],["เตรียม PK และ RM คู่กัน","MRP PK เปิด PR/PO PK และ call-off Supplier · MRP RM เช็คความพร้อม RM เปิด PR RM และ call-off Supplier"],["ปรับ Start Date ของ Job","ปรับตามวันที่ PK และ RM พร้อมทั้งคู่ · MPS ดึง Job ลง Daily Plan ตาม Start Date"],["Confirm กำหนดส่ง","MRP PK Confirm กำหนดส่งภายใน 5 วันทำการ · MKT รับ Confirm แล้วแจ้งลูกค้า"]],
+ tables:[{h:"หน้าที่ของแต่ละฝ่ายใน Flow",c:["ฝ่าย","หน้าที่"],r:[["MKT (Marketing)","ส่ง SO ให้ Planning · พิจารณา SO ที่ไม่ตรง MOQ · รับ Confirm แล้วแจ้งลูกค้า"],["MRP Packaging","รับ SO · เช็ค MOQ · เปิด Job และเช็คความพร้อม PK · เปิด PR/PO PK และ call-off Supplier · ปรับ Start Date · Confirm กำหนดส่ง"],["MRP RM (Supply Raw Material)","เช็คความพร้อม RM · เปิด PR RM และ call-off Supplier"],["MPS (Scheduling)","ดึง Job ลง Daily Plan ตาม Start Date"]]}],
+ warn:["SO ที่ไม่ตรง MOQ ต้องส่งกลับให้ MKT พิจารณาก่อน ห้ามเปิด Job","Start Date ต้องปรับตามความพร้อมของทั้ง PK และ RM ไม่ใช่ฝั่งใดฝั่งหนึ่ง","Confirm กำหนดส่งกลับ MKT ภายใน 5 วันทำการ"],
+ check:["เช็ค MOQ ของ SO ก่อนเปิด Job","ส่ง Job ให้ MRP RM เช็ค RM","เปิด PR/PO PK และ RM พร้อม call-off Supplier","ปรับ Start Date ตามความพร้อม PK + RM","Confirm กำหนดส่งให้ MKT ภายใน 5 วันทำการ"],
+ quiz:[{q:"ถ้า SO ไม่ตรง MOQ MRP PK ต้องทำอย่างไร",o:["เปิด Job ตามจำนวน SO ไปก่อน","ส่งกลับให้ MKT พิจารณา","ส่งให้ MPS ลงแผนทันที"],a:1,w:"SO ไม่ตรง MOQ ต้องกลับไปให้ MKT พิจารณา แล้วส่ง SO ใหม่"},{q:"Start Date ของ Job ปรับตามอะไร",o:["วันที่ MKT ต้องการ","ความพร้อมของ PK และ RM","วันที่ MPS มีไลน์ว่าง"],a:1,w:"ปรับ Start Date ตามความพร้อม PK + RM แล้ว MPS ดึง Job ลง Daily Plan ตาม Start Date"},{q:"ต้อง Confirm กำหนดส่งกลับ MKT ภายในกี่วัน",o:["3 วันทำการ","5 วันทำการ","7 วันปฏิทิน"],a:1,w:"Confirm กำหนดส่งภายใน 5 วันทำการ"}],
+ open:["Flow ไม่ระบุว่า 5 วันทำการนับจากวันที่รับ SO หรือวันที่เปิด Job"]},
+
 {id:"l-param",g:"A",t:"วิธีการกำหนด Coverage Groups",who:"MRP · W-PLN-001",slides:16,
  src:"Planning Parameters — ตั้งค่า Coverage Group ใน D365 (W-PLN-001).pptx",
  one:"Coverage group คือชุดกติกาที่บอก MRP ว่าจะรวบความต้องการ ยอมรับ supply เร็ว-ช้า และเผื่อวันอย่างไร สร้างครั้งเดียว แล้วกำหนดให้ Item ทั้ง FG, RM, PK",
@@ -462,7 +474,7 @@ function lesson(l){
  const i=L.indexOf(l),p=L[i-1],n=L[i+1];
  let h=`<article class="lesson"><div class="eyebrow">${esc(gname(l))} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="src">ที่มา: <code>${esc(l.src)}</code> · ${l.slides} สไลด์</p><div class="key">${esc(l.one)}</div>`;
  if(l.video)h+=`<h2 class="sec" id="s-video">วิดีโอสาธิต</h2><video class="vid" controls preload="metadata" playsinline src="${esc(l.video)}"></video>`;
- h+=`<h2 class="sec" id="s-orig">สไลด์ต้นฉบับ (${l.slides} สไลด์)</h2><p class="note">กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา</p><div class="origs">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=6" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
+ h+=`<h2 class="sec" id="s-orig">${l.slides===1?"แผนภาพ":`สไลด์ต้นฉบับ (${l.slides} สไลด์)`}</h2><p class="note">${l.slides===1?"กดที่ภาพเพื่อเปิดเต็มจอ":"กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา"}</p><div class="origs${l.slides===1?" one":""}">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=6" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
  if(l.tables.length)h+=`<h2 class="sec" id="s-tables">ตารางอ้างอิง</h2>`+l.tables.map(table).join("");
  if(l.tool)h+=toolHtml(l.tool);
  if(l.warn.length)h+=`<div class="warn" id="s-warn"><h3>ข้อควรระวัง</h3><ul>${l.warn.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`;
