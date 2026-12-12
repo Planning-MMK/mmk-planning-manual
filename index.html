@@ -241,7 +241,7 @@ const L=[
  quiz:[{q:"Job Rework PK ต้องตั้งค่าใดตอน Create batch ที่ Rework FG ไม่ได้ระบุไว้ในสไลด์",o:["Rework batch = Yes","Scrap = 0","Route = Replace"],a:0,w:"สไลด์ Rework PK ระบุ Rework batch = Yes"},{q:"Estimate กี่ครั้งตามสไลด์ Rework PK",o:["ครั้งเดียวตอนท้าย","1 ครั้งหลัง Route และอีก 1 ครั้งหลัง Reservation","ไม่ต้อง Estimate"],a:1,w:"ตามจุดตรวจและข้อควรระวังของสไลด์"}],
  open:[]},
 
-{id:"l-onepo",g:"B",sg:"B2",t:"เปิด PO RM และ PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
+{id:"l-onepo",g:"B",sg:"B2",t:"วิธีการเปิด PO RM และ PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
  src:"การเปิด PO วัตถุดิบและบรรจุภัณฑ์กลุ่ม One Price (W-PLN-006).pptx",
  one:"ใช้กับการเปิด PO ซื้อ RM และ PK กลุ่ม One price เท่านั้น ผ่าน Planned purchase orders: ตรวจ › Approve › Firm › ตั้ง Orderer › Submit Workflow",
  steps:[["เข้าเมนู","Modules › Procurement and sourcing › Purchase orders › Planned purchase orders"],["กรองและตรวจแผน","Buyer group ที่ขึ้นต้น APL · Order date ตามช่วงที่ต้องการเปิด PO · Status = Unprocessed · ตรวจและแก้ Requirement quantity และ Delivery date ได้"],["Approve","เปลี่ยน Status เป็น Approved แล้วให้ผู้บังคับบัญชาติ๊กที่คอลัมน์ Planning manager reviewed"],["Firm เป็น PO","Firm › OK › Firming History ดูเลข PO › คลิกเลข PO"],["กำหนด Orderer","Tab Header › Orderer › Personnel number › Apply › Select › Save"],["Submit Workflow","Save › Workflow › Submit รอระบบประมวลผล › Submit อีกครั้งเพื่อส่งผู้มีอำนาจอนุมัติ"],["หลังอนุมัติ","ระบบส่งอีเมลแนบ PO (PDF) หา Supplier อัตโนมัติ"]],
@@ -251,7 +251,7 @@ const L=[
  quiz:[{q:"รวม Planned order เข้า PO เดียวได้สูงสุดกี่รายการ",o:["3","6","10"],a:1,w:"เลือกได้สูงสุด 6 รายการ ถ้าเกินระบบตัดเป็น PO ใหม่"},{q:"ก่อน Firm ต้องทำอะไรกับ Status และใครต้องติ๊ก",o:["Unprocessed › Approved และหัวหน้าติ๊ก Planning manager reviewed","เปลี่ยนเป็น Confirmed","ไม่ต้องทำอะไร"],a:0,w:"ตามขั้นตอน 5.3.6 และ 5.3.7"}],
  open:["เอกสารไม่อธิบายว่ากลุ่ม One price คืออะไรและ Item ใดอยู่ในกลุ่มนี้","รหัส Buyer group APL ไม่ระบุว่าแต่ละรหัสแทนใคร และไม่ระบุว่าใครเป็นผู้อนุมัติ","เอกสารอ้างถึง Memo อนุมัติ Flow การทำงานแต่ไม่ได้แนบ","เลขหัวข้อข้ามจาก 5.3.8 ไป 5.9 และหัวข้อย่อยของ 5.10 ใช้เลข 7.1 7.2","ไม่ระบุว่า 3 วันเป็นวันทำการหรือวันปฏิทิน"]},
 
-{id:"l-addpo",g:"B",sg:"B2",t:"Add PR เข้า PO ที่เปิดแล้ว",who:"MRP",slides:10,
+{id:"l-addpo",g:"B",sg:"B2",t:"วิธีการ Add PR เข้า PO ที่เปิดแล้ว",who:"MRP",slides:10,
  src:"วิธีการ Add PO ใน D365.pptx",
  one:"เพิ่มจำนวนซื้อโดยนำ PR ที่ Approved แล้วเข้าไป Firm ใน PO เดิม ตัวอย่าง: PO26014059 มี 700 PC เพิ่ม PR KMP264843875 อีก 500 PC เป็น 1,200 PC",
  steps:[["Request change","เลือก PO › Tab Purchase order › Maintain › Request change"],["เลือก PR","Planned purchase orders › เลือก PR ที่ต้องการเปิดซื้อเพิ่ม › คลิก KMP No. (Status Approved)"],["Save และ Firm","ระบุ Purchase order number ของ PO เดิม › Save › Firm"],["Remark และ Submit","กลับ PO จะเห็น Line ใหม่ใต้ Line เดิม › Tab Header พิมพ์ Remark (วันที่และเหตุผล) › Workflow › Submit"],["คืนสถานะ PR","กลับหน้า PR แล้วเปลี่ยน Status กลับเป็น Unprocessed"]],
@@ -261,7 +261,7 @@ const L=[
  quiz:[{q:"หลัง Firm PR เข้า PO แล้ว ต้องทำอะไรกับ PR",o:["ลบ PR","เปลี่ยน Status กลับเป็น Unprocessed","ปล่อยไว้ที่ Approved"],a:1,w:"ขั้นที่ 5 ของสไลด์"},{q:"ลำดับที่ถูกต้องก่อน Firm",o:["Firm แล้วค่อย Save","Save แล้วค่อย Firm","ไม่ต้อง Save"],a:1,w:"ข้อควรระวัง: กด Save ก่อน Firm"}],
  open:[]},
 
-{id:"l-splitpo",g:"B",sg:"B2",t:"Split PO แบ่งรอบส่งมอบ",who:"MRP",slides:15,
+{id:"l-splitpo",g:"B",sg:"B2",t:"วิธีการ Split PO กรณีแบ่งส่ง",who:"MRP",slides:15,
  src:"การ Split PO ใน D365.pptx",
  one:"แบ่ง Line ของ PO เป็นหลายรอบส่ง ตัวอย่าง: PO26012760 Item 4PL2217027 จำนวน 18,000 PC แบ่งเป็น 10,000 (4/1/2027) + 8,000 (1/3/2027)",
  steps:[["ระบุ PO","Procurement and sourcing › Purchase orders › Purchase order follow-up › Open purchase order lines กรอง Item number"],["Request change","เปิด PO › Tab Purchase order › Maintain › Request change (ปุ่มจะเป็นสีเทา และ PO เข้าโหมดแก้ไข)"],["Delivery schedule","เลือก Line ที่จะ Split › Purchase order line › กลุ่ม NEW › Delivery schedule"],["กำหนดจำนวน","แก้ Quantity ของ Line เดิมเป็นรอบแรก (10,000) › กด New เพิ่ม Line ยอดที่เหลือ (8,000) › ตรวจ TOTAL และ REMAINING ที่ Summary"],["ใส่ Confirmed receipt date","Line ใหม่ใส่วันที่ Supplier ยืนยัน (1/3/2027) · Line แรกคงวันเดิม (4/1/2027) › OK"],["Workflow Submit","Workflow › Submit"],["ใส่ Comment","เหตุผลที่ Split › Submit (ระบบแจ้ง Operation completed)"],["Confirm PO","รอ Approved › Purchase › Actions › Confirm สถานะเป็น Confirmed"]],
@@ -271,7 +271,7 @@ const L=[
  quiz:[{q:"ตอนใส่ Line แรก 10,000 ช่อง REMAINING ควรแสดงเท่าไรสำหรับ PO 18,000",o:["8,000","10,000","18,000"],a:0,w:"REMAINING = ยอดที่ยังไม่ได้แบ่ง = 18,000 − 10,000 = 8,000"},{q:"Total Sum 36,000 ในหน้า PO หมายความว่าอย่างไร",o:["Split ผิด ยอดเพิ่มเป็นสองเท่า","นับรวม Line เดิม 18,000 ด้วย ยอดรอรับจริง 10,000 + 8,000","Supplier ส่งเพิ่ม"],a:1,w:"ให้ดูที่ Deliver remainder ไม่ใช่ Sum"}],
  open:[]},
 
-{id:"l-duepo",g:"B",sg:"B2",t:"แก้วันส่งของ (Due) ใน PO",who:"MRP",slides:9,
+{id:"l-duepo",g:"B",sg:"B2",t:"วิธีการแก้ไขกำหนดส่งสินค้าใน PO",who:"MRP",slides:9,
  src:"การแก้ไข Due PO ใน D365.pptx",
  one:"เปลี่ยน Confirmed receipt date ตามที่ Supplier ยืนยันใหม่ ตัวอย่าง PO26012012 (VK1000016) 2 Line วันที่เดิม 3/12/2026",
  steps:[["ระบุ PO","Open purchase order lines › กรอง Item number › คลิก PO No."],["Request change","Tab Purchase order › Maintain › Request change"],["Edit วันที่","กด Edit (ปุ่ม Request change เป็นสีเทาแล้ว) › แก้ Confirmed receipt date ของ Line ที่ต้องการ"],["Workflow","Workflow › Submit"],["Confirm","Tab Purchase › Actions › Confirm สถานะเป็น Confirmed = เสร็จ"]],
