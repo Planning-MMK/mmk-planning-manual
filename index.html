@@ -200,7 +200,7 @@ const L=[
  quiz:[{q:"Item ที่เก็บ Stock 2 คลัง ต้องทำอะไรเพื่อให้ระบบสร้างแผนโอนย้าย",o:["ตั้ง Planned order type เป็น Transfer ที่ Item coverage","เปิด PR เองทุกครั้ง","เพิ่ม Safety stock"],a:0,w:"ตามเอกสาร W-PLN-004 ต้องตั้ง Item coverage ให้ Planned order type = Transfer"},{q:"Coverage group PRTO1D-3N1 ตามเอกสารหมายถึงอะไร",o:["รวบความต้องการ 3 วัน โอนล่วงหน้า 1 วัน","รวบความต้องการ 1 วัน โอนล่วงหน้า 3 วัน","สั่งซื้อ 1 ครั้งต่อ 3 วัน"],a:1,w:"เอกสารอธิบายว่ารวบแผนที่ 1 วัน และ Transfer stock ล่วงหน้า 3 วันก่อนวันใช้งาน"}],
  open:["ภาพหน้า 5 หัวข้อหน้าจอเขียน Warehouse 200 แต่แถวที่ตั้งเป็น 100 ข้อความเขียน 100 และ Main warehouse = 200","ภาพ Overview แสดงกลุ่ม P30D-7N365 ส่วน Tab General ระบุ PRTO1D-3N1 เอกสารไม่อธิบายความต่าง","ชื่อคลังปลายทางในคำอธิบายสะกดเพี้ยน ควรยืนยันว่าคือ Warehouse 100 หรือไม่","เอกสารไม่ระบุเกณฑ์เลือก Coverage group ตามประเภท Item และไม่ระบุว่าหลังรัน MRP ควรตรวจแผนโอนหรือไม่"]},
 
-{id:"l-adjjob",g:"B",sg:"B1",t:"ปรับ Job ผลิตใน D365",who:"MPS",slides:14,
+{id:"l-adjjob",g:"B",sg:"B1",t:"วิธีการปรับและแก้ไข Job",who:"MPS",slides:14,
  src:"การปรับ Job ผลิตใน D365.pptx",
  one:"4 งานที่ทำบ่อย: ปรับ Start date, แก้จำนวนสั่งผลิต, Split Job และแก้ไข Route ตัวอย่างในสไลด์ใช้ Job KPD260016368 (Item 6262PNC0018, 10,215 PC)",
  steps:[["ปรับ Start date","Production control › Production orders › All production orders › เลือก Job › Schedule › Schedule jobs › ใส่ Scheduling date (ตัวอย่างใช้ Forward from scheduling date) › OK"],["แก้จำนวนสั่งผลิต","Production order › Maintain › Edit in grid › แก้ Quantity (10,215 → 10,000) › Save › กด Estimate"],["Split Job","Production order › Maintain › Split › ใส่ Split quantity (ตัวอย่าง 5,000) › OK (10,000 → 5,000 + 5,000)"],["แก้ไข Route","Reset status กลับเป็น Created › เปิด Route › Functions › Copy › Copy from Item 6262PNC0018 Route 6262PNC0018R01 › Copy to KPD260016368 › Update route number = Yes › Setup Method = Replace › OK"]],
@@ -210,7 +210,7 @@ const L=[
  quiz:[{q:"หลัง Split Job ตัวเลขใดที่เปลี่ยน",o:["KPD เป็นเลขใหม่ ส่วน KMP ยังเป็นเลขเดิม","KMP เปลี่ยน KPD เหมือนเดิม","ไม่มีเลขใดเปลี่ยน"],a:0,w:"เกิด KPD ใหม่ แต่ Number / Reference KMP ยังเป็นเลขเดิมทั้ง 2 Job"},{q:"ก่อนแก้ไข Route ต้องทำอะไรก่อน",o:["กด Estimate","Reset status กลับเป็น Created","Split Job"],a:1,w:"ต้อง Reset status ก่อนเข้าไปแก้ Route"}],
  open:[]},
 
-{id:"l-usage",g:"B",sg:"B1",t:"คำนวณ Material Usage ใน D365",who:"MRP",slides:4,
+{id:"l-usage",g:"B",sg:"B1",t:"วิธีการคำนวณ Material Usage",who:"MRP",slides:4,
  src:"วิธีคำนวณ Mat'l Usage ในระบบ D365.pptx",
  one:"สูตรของระบบ: Bulk usage, RM usage และ PK usage ขึ้นกับ Qty order, Quantity ÷ Perseries และ %Scrap ตามที่ตั้งใน BOM และ Route",
  steps:[["Bulk usage","Qty order × Quantity ÷ Perseries + %Scrap ÷ Unit conversion (ตามที่เขียนในสไลด์)"],["RM usage","(Bulk usage + %Scrap Mix) × (Quantity ÷ Perseries) + %Scrap"],["PK usage","Qty order × Quantity ÷ Perseries + %Scrap"],["ดู %Scrap Mix","Released products › Tab Engineer › Route"]],
@@ -221,7 +221,7 @@ const L=[
  quiz:[{q:"RM 3F200159 ใช้ 0.5 kg ต่อ Bulk 100 kg ต้องการ Bulk 6,136.55 kg ต้องใช้ RM กี่ kg",o:["30.68","306.83","3.07"],a:0,w:"6,136.55 × (0.5 ÷ 100) = 30.68 kg"},{q:"ค่า %Scrap Mix ดูได้จากที่ใด",o:["Net requirement","Released products › Tab Engineer › Route","Inventory transactions"],a:1,w:"ตามสไลด์: Release Product › Tab Engineer › Route"}],
  open:[]},
 
-{id:"l-rwfgjob",g:"B",sg:"B1",t:"เปิด Job Rework FG ใน D365",who:"MPS",slides:20,
+{id:"l-rwfgjob",g:"B",sg:"B1",t:"วิธีการเปิด Job Rework FG",who:"MPS",slides:20,
  src:"ขั้นตอนการเปิด Job Rework FG ใน D365.pptx",
  one:"เปิด Batch order ของ Item ที่ Rework แล้ว Copy Route จาก Item Rework แบบ Replace จากนั้นแก้ Formula ให้เหลือเฉพาะรายการที่ใช้ ตัวอย่างใช้ Job KPD260022986 (Item 1204ABS0011, Qty 48)",
  steps:[["เปิด Batch order","All production orders › New batch order"],["กำหนดข้อมูลใน Create batch","Item ที่ Rework · Site = MMK · Warehouse = 100 · Inventory status = Available · Quantity อิงตาม Per series ใน BOM · Delivery · กด Create"],["ระบุข้อมูลใน Job","คลิก KPD No. › ดินสอพิมพ์โน้ตที่ Reference (Remark) และ Lot/MFG › ระบุ Cost Center ของแผนกที่ Rework (ตัวอย่าง MMK6140 Filling COS-D)"],["Route","Production details › Route › Functions › Copy › Item 1299XXX9999 (FG Rework – COS) หรือ 1199XXX9999 (FG Rework – HH) · Route number …REWO01 · Site MMK · Method = Replace › OK"],["Formula","เลือกเฉพาะรายการที่ใช้ Rework: ติ๊กรายการที่ไม่ใช้ แล้ว Delete · New เพื่อเพิ่ม Item · Cost Center · Warehouse 100 · Inventory status Available · Save แล้วแก้ Quantity ตาม BOM"],["Estimate และ Job Scheduling","กด Estimate › Job Scheduling (ตัวอย่าง Forward from scheduling date 26/11/2026) › กลับหน้าหลักกด Estimate อีก 1 ครั้ง"]],
@@ -231,7 +231,7 @@ const L=[
  quiz:[{q:"Copy Route ของ Job Rework FG ใช้ Method อะไร",o:["Add","Replace","Merge"],a:1,w:"Rework FG ใช้ Replace ส่วน Rework PK ใช้ Add"},{q:"Quantity ของ Job Rework FG กำหนดโดยยึดอะไร",o:["ยอดที่ลูกค้าสั่ง","Per series ใน BOM","Batch size ของ Bulk"],a:1,w:"ระบุ Quantity อิงตาม Per series ใน BOM"}],
  open:[]},
 
-{id:"l-rwpkjob",g:"B",sg:"B1",t:"เปิด Job Rework PK ใน D365",who:"MPS",slides:18,
+{id:"l-rwpkjob",g:"B",sg:"B1",t:"วิธีการเปิด Job Rework PK",who:"MPS",slides:18,
  src:"ขั้นตอนการเปิด Job Rework PK ใน D365.pptx",
  one:"ตั้ง Rework batch = Yes คัดลอก Route แบบ Add ระบุจำนวนใน Reservation แล้ว Estimate ตัวอย่างใช้ Job KPD260022714 (Item 4PA2030018, Qty 100)",
  steps:[["เปิด Batch order","All production orders › New batch order"],["กำหนดข้อมูลใน Create batch","Item ที่ Rework · Rework batch = Yes · Site = MMK · Warehouse = 100 · Inventory status = Available · Quantity · Delivery · Create"],["ระบุข้อมูลใน Job","คลิก KPD No. › โน้ตที่ Reference และ Lot/MFG › Cost Center ของแผนกที่ Rework (เช่น MMK6141 Filling COS-Id, MMK6150 Filling Lip-D)"],["Route","Route › Functions › Copy › Item 4P9999999 · Route 4P9999999REWO01 · Method = Add · Update route number = No › OK แล้วกด Estimate 1 ครั้ง"],["Formula และ Reservation","Formula › Tab Inventory › Reservation › ระบุจำนวนที่ต้องการ (Site MMK, Warehouse 100, Available) › กลับหน้าหลักกด Estimate 1 ครั้ง"],["Job Scheduling","กำหนดวันที่ต้องการให้เริ่ม Rework (ตัวอย่าง Forward from scheduling date 24/11/2026)"]],
