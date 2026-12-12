@@ -287,7 +287,7 @@ const L=[
  quiz:[{q:"Job Rework PK ต้องตั้งค่าใดตอน Create batch ที่ Rework FG ไม่ได้ระบุไว้ในสไลด์",o:["Rework batch = Yes","Scrap = 0","Route = Replace"],a:0,w:"สไลด์ Rework PK ระบุ Rework batch = Yes"},{q:"Estimate กี่ครั้งตามสไลด์ Rework PK",o:["ครั้งเดียวตอนท้าย","1 ครั้งหลัง Route และอีก 1 ครั้งหลัง Reservation","ไม่ต้อง Estimate"],a:1,w:"ตามจุดตรวจและข้อควรระวังของสไลด์"}],
  open:[]},
 
-{id:"l-onepo",g:"C",t:"เปิด PO PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
+{id:"l-onepo",g:"C",t:"เปิด PO RM และ PK กลุ่ม One Price",who:"MRP · W-PLN-006",slides:14,
  src:"การเปิด PO วัตถุดิบและบรรจุภัณฑ์กลุ่ม One Price (W-PLN-006).pptx",
  one:"ใช้กับการเปิด PO ซื้อ RM และ PK กลุ่ม One price เท่านั้น ผ่าน Planned purchase orders: ตรวจ › Approve › Firm › ตั้ง Orderer › Submit Workflow",
  steps:[["เข้าเมนู","Modules › Procurement and sourcing › Purchase orders › Planned purchase orders"],["กรองและตรวจแผน","Buyer group ที่ขึ้นต้น APL · Order date ตามช่วงที่ต้องการเปิด PO · Status = Unprocessed · ตรวจและแก้ Requirement quantity และ Delivery date ได้"],["Approve","เปลี่ยน Status เป็น Approved แล้วให้ผู้บังคับบัญชาติ๊กที่คอลัมน์ Planning manager reviewed"],["Firm เป็น PO","Firm › OK › Firming History ดูเลข PO › คลิกเลข PO"],["กำหนด Orderer","Tab Header › Orderer › Personnel number › Apply › Select › Save"],["Submit Workflow","Save › Workflow › Submit รอระบบประมวลผล › Submit อีกครั้งเพื่อส่งผู้มีอำนาจอนุมัติ"],["หลังอนุมัติ","ระบบส่งอีเมลแนบ PO (PDF) หา Supplier อัตโนมัติ"]],
@@ -429,7 +429,7 @@ function buildNav(cur){
 }
 function home(){
  const n=Object.keys(done).filter(k=>done[k]).length;
- let h=`<section class="hero"><h1>Manual For Planning-MMK</h1><p>รวมสื่อสอนจาก PowerPoint 23 ไฟล์ในโฟลเดอร์ SOP_MRP (ไม่นับ 2 ไฟล์ที่ซ้ำกัน) จัดเป็น ${L.length} บทเรียน แต่ละบทมีขั้นตอน ตารางตัวเลข ข้อควรระวัง Checklist และแบบทดสอบสั้น ๆ</p><p>เนื้อหามาจากสไลด์ต้นฉบับเท่านั้น จุดที่สไลด์ยังไม่ชัดหรือขัดกันแยกไว้ในกล่อง “ประเด็นที่ควรยืนยัน” ท้ายแต่ละบท</p><p><a class="btn" href="#toc" style="text-decoration:none;display:inline-block">เปิดสารบัญ</a></p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${n}"><i style="width:${n/L.length*100}%"></i></div></section>`;
+ let h=`<section class="hero"><h1>Manual For Planning-MMK</h1><p>รวมสื่อสอนจาก PowerPoint ของแผนกวางแผน จัดเป็น ${L.length} บทเรียน แต่ละบทมีขั้นตอน ตารางตัวเลข ข้อควรระวัง Checklist และแบบทดสอบสั้น ๆ</p><p>เนื้อหามาจากสไลด์ต้นฉบับเท่านั้น จุดที่สไลด์ยังไม่ชัดหรือขัดกันแยกไว้ในกล่อง “ประเด็นที่ควรยืนยัน” ท้ายแต่ละบท</p><p><a class="btn" href="#toc" style="text-decoration:none;display:inline-block">เปิดสารบัญ</a></p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="${n}"><i style="width:${n/L.length*100}%"></i></div></section>`;
  for(const g of Object.keys(GROUPS)){
   h+=`<div class="grp"><h2>${GROUPS[g].n}</h2><span>${GROUPS[g].d}</span></div><div class="cards">`;
   for(const l of L.filter(x=>x.g===g))
