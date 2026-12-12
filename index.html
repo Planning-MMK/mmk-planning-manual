@@ -169,7 +169,7 @@ const GROUPS={
  D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"}
 };
 const L=[
-{id:"l-param",g:"A",t:"ตั้ง Coverage Group และ Planning Parameters",who:"MRP · W-PLN-001",slides:16,
+{id:"l-param",g:"A",t:"วิธีการกำหนด Coverage Groups",who:"MRP · W-PLN-001",slides:16,
  src:"Planning Parameters — ตั้งค่า Coverage Group ใน D365 (W-PLN-001).pptx",
  one:"Coverage group คือชุดกติกาที่บอก MRP ว่าจะรวบความต้องการ ยอมรับ supply เร็ว-ช้า และเผื่อวันอย่างไร สร้างครั้งเดียว แล้วกำหนดให้ Item ทั้ง FG, RM, PK",
  steps:[["เปิดเมนู","Master planning › Setup › Coverage › Coverage groups"],["กด New","ปุ่ม New หรือ Alt+N ที่แถบเครื่องมือด้านบน"],["กรอกส่วนบน","Coverage group (รหัส ไม่เกิน 10 ตัวอักษร) · Name (ไม่เกิน 60 ตัวอักษร) · Calendar ตามปฏิทินบริษัท"],["ตั้งค่า 4 Tab","General · Other · Action · Delays"],["กำหนดที่ Item","Released products › เลือก Item › กดปุ่มดินสอที่คอลัมน์ Coverage group › เลือกกลุ่ม"]],
@@ -190,7 +190,7 @@ const L=[
  quiz:[{q:"ต้องการให้ระบบรวบความต้องการหลายวันเป็นแผนเดียว ควรเลือก Coverage code ใด",o:["Requirement","Period","Manual"],a:1,w:"Period รวบความต้องการใน period ที่กำหนด ส่วน Requirement สั่ง 1:1"},{q:"Receipt margin = 7 ในตัวอย่าง หมายถึงอะไร",o:["เผื่อ 7 วันให้ของเข้าคลังก่อนวัน requirement รวมวัน QC และเอกสาร","ยอมให้ supply เข้าช้าได้ 7 วัน","firm planned order อัตโนมัติภายใน 7 วัน"],a:0,w:"Receipt margin คือวันเผื่อก่อนวัน requirement ส่วนการรอ supply ที่ช้าคือ Negative days"}],
  open:["Rev ไม่ตรงกัน: ชื่อไฟล์ระบุ Rev 02 eff 28/02/25 แต่หน้าปกและตารางแก้ไขระบุ Rev 03 วันบังคับใช้ 01/01/27","เอกสารไม่ระบุว่า FG, RM, PK แต่ละประเภทควรใช้ Coverage group ใด","ช่อง Coverage period (ค่า 30 ในภาพ) ไม่มีในตารางคำอธิบาย","ข้อ 6 และ 7 (เอกสารที่เกี่ยวข้อง, บันทึกคุณภาพ) ยังเป็น “-”"]},
 
-{id:"l-transfer",g:"A",t:"กำหนด Item Transfer สำหรับ RM และ PK",who:"MRP · W-PLN-004",slides:12,
+{id:"l-transfer",g:"A",t:"วิธีการกำหนด Item Transfer สำหรับ RM และ PK ที่เก็บ Stock มากกว่า 1 คลัง",who:"MRP · W-PLN-004",slides:12,
  src:"Item Transfer ใน D365 สำหรับ RM PK (W-PLN-004).pptx",
  one:"Item ที่เก็บ Stock 2 คลัง ต้องตั้ง Item coverage เป็น Planned order type = Transfer ไม่เช่นนั้นระบบจะไม่สร้างแผนโอนย้ายให้",
  steps:[["เข้า D365","ใช้บัญชีที่มีสิทธิ์ปรับตั้งค่า Item Coverage (ลิงก์ระบบอยู่ในเอกสารต้นฉบับหัวข้อ 5.1)"],["ไปที่ Released products","Product Information Management › Released Products"],["เปิด Item coverage","เลือก Item (ตัวอย่างเอกสาร: 4PB2041194 ขวดบรรจุภัณฑ์) › Plan › Item coverage"],["+New ที่ Tab Overview","Site = MMK · Warehouse = 100"],["Tab General","ติ๊ก Change planned order type › Planned order type = Transfer › Main warehouse = 200 › ติ๊ก Use specific settings › Coverage group = PRTO1D-3N1"],["Save และรัน MRP","รัน MRP ทดสอบ แล้วตรวจผลลัพธ์ก่อนใช้งานจริง"]],
