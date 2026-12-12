@@ -458,7 +458,7 @@ function bindTool(k){
 function lesson(l){
  const i=L.indexOf(l),p=L[i-1],n=L[i+1];
  let h=`<article class="lesson"><div class="eyebrow">${GROUPS[l.g].n} · ${esc(l.who)}</div><h1>${esc(l.t)}</h1><p class="src">ที่มา: <code>${esc(l.src)}</code> · ${l.slides} สไลด์</p><div class="key">${esc(l.one)}</div>`;
- h+=`<h2 class="sec" id="s-orig">สไลด์ต้นฉบับ (${l.slides} สไลด์)</h2><p class="note">กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา</p><div class="origs">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=4" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
+ h+=`<h2 class="sec" id="s-orig">สไลด์ต้นฉบับ (${l.slides} สไลด์)</h2><p class="note">กดที่ภาพเพื่อเปิดเต็มจอ เลื่อนดูต่อด้านขวา</p><div class="origs">${Array.from({length:l.slides},(_,k)=>{const nn=String(k+1).padStart(2,"0");return `<button data-n="${k+1}" aria-label="เปิดสไลด์ ${k+1}"><img loading="lazy" src="${l.id}-s-${nn}.jpg?v=5" alt="${esc(l.t)} สไลด์ ${k+1}"><span>สไลด์ ${k+1} / ${l.slides}</span></button>`}).join("")}</div><h2 class="sec" id="s-steps">สรุปขั้นตอน</h2><ol class="steps">${l.steps.map(s=>`<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("")}</ol>`;
  if(l.tables.length)h+=`<h2 class="sec" id="s-tables">ตารางอ้างอิง</h2>`+l.tables.map(table).join("");
  if(l.tool)h+=toolHtml(l.tool);
  if(l.warn.length)h+=`<div class="warn" id="s-warn"><h3>ข้อควรระวัง</h3><ul>${l.warn.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`;
@@ -576,7 +576,7 @@ function build(){
  SL=[];starts={};
  L.forEach((l,i)=>{starts[l.id]=SL.length;
   if(MODE==="orig"){
-   for(let n=1;n<=l.slides;n++){const nn=String(n).padStart(2,"0");SL.push({h:`<div class="slide img"><img src="${l.id}-s-${nn}.jpg?v=4" alt="${esc(l.t)} สไลด์ ${n}"></div>`,li:i})}
+   for(let n=1;n<=l.slides;n++){const nn=String(n).padStart(2,"0");SL.push({h:`<div class="slide img"><img src="${l.id}-s-${nn}.jpg?v=5" alt="${esc(l.t)} สไลด์ ${n}"></div>`,li:i})}
    slidesOf(l).filter(h=>h.includes('class="q"')).forEach(h=>SL.push({h,li:i}));
   }else slidesOf(l).forEach(h=>SL.push({h,li:i}));
  });
