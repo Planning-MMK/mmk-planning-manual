@@ -164,7 +164,7 @@ const GROUPS={
  B:{n:"B · คู่มือส่วนงาน MRP",d:"งาน Job ผลิต, PO วัตถุดิบ/บรรจุภัณฑ์ และ Tips & Tricks ใน D365",subs:{
   B1:{n:"B1 · Job ผลิตใน D365",d:"ปรับ แก้ ตรวจ Job และเปิด Job Rework"},
   B2:{n:"B2 · PO วัตถุดิบและบรรจุภัณฑ์",d:"เปิด เพิ่ม แบ่งรอบ และแก้วันส่งของ PO ใน D365"},
-  B3:{n:"B3 · Tips & Tricks",d:"เทคนิคอ่านหน้า Net Requirement, Inventory Transactions และแก้ Junk Plan ใน D365"}}},
+  B3:{n:"B3 · Tips & Tricks",d:"เทคนิคอ่านหน้า Net Requirement, Inventory Transactions แก้ Junk Plan และตรวจการ Estimate Job ใน D365"}}},
  C:{n:"C · คู่มือส่วนงาน MPS",d:"ภาพรวมการวางแผนผลิต: เครื่องจักร กำลังผลิต ตารางงาน และวิธีลงแผนในไฟล์ Daily Plan"},
  D:{n:"D · Flow ข้ามแผนกและกรณีพิเศษ",d:"ขั้นตอนที่ต้องประสานหลายฝ่าย พร้อมกำหนดเวลาที่ตกลงกัน"}
 };
@@ -209,17 +209,6 @@ const L=[
  check:["หลังแก้จำนวน: Quantity = Estimated","หลัง Split: มี KPD ใหม่ KMP เดิม","หลังปรับ Start date: ตรวจวันใหม่","ก่อนแก้ Route: Reset status เป็น Created แล้ว"],
  quiz:[{q:"หลัง Split Job ตัวเลขใดที่เปลี่ยน",o:["KPD เป็นเลขใหม่ ส่วน KMP ยังเป็นเลขเดิม","KMP เปลี่ยน KPD เหมือนเดิม","ไม่มีเลขใดเปลี่ยน"],a:0,w:"เกิด KPD ใหม่ แต่ Number / Reference KMP ยังเป็นเลขเดิมทั้ง 2 Job"},{q:"ก่อนแก้ไข Route ต้องทำอะไรก่อน",o:["กด Estimate","Reset status กลับเป็น Created","Split Job"],a:1,w:"ต้อง Reset status ก่อนเข้าไปแก้ Route"}],
  open:[]},
-
-{id:"l-estimate",g:"B",sg:"B1",t:"ตรวจว่า Job ถูก Estimate หลังแก้ไขแล้ว",who:"MPS · MRP",slides:13,
- src:"วิธีการตรวจสอบการ Estimate Job ใน D365.pptx (และ Tip & Trick ฉบับสั้น)",
- one:"แก้ Job ทุกครั้งต้องกด Estimate ถ้าไม่กด ระบบยังคำนวณ Usage ตามคำสั่งผลิตเดิม ทำให้ RM & PK ที่เตรียมหรือสินค้าที่ผลิตขาดหรือเกิน",
- steps:[["เข้า All production orders","Production control › Production orders › All production orders"],["Insert column Estimated","จุด 3 จุดด้านขวา › Insert columns › กรอง Contains “estimate” › Apply"],["เลือก Field ให้ถูก","เลือก Estimated ชนิด Number แล้วกด Update (ในรายการมี 3 ตัว: Estimated Date, Estimated Number, CW estimated Number)"],["เทียบ Quantity กับ Estimated","Job น้อยดูในระบบได้เลย · Job มากให้ Export to Excel (คลิกขวาหัว Column › Export all rows › Download)"],["ตรวจด้วยสูตร","ในตัวอย่างใช้ =G2=E2 (ตำแหน่งคอลัมน์ขึ้นกับไฟล์) TRUE = ตรงกัน · FALSE = ไม่ตรง ต้องกด Estimate Job"]],
- tables:[],
- warn:["แถวที่ผลเป็น FALSE ให้กด Estimate Job ซ้ำแล้วตรวจอีกครั้ง"],
- check:["เพิ่ม Column Estimated (Number) ในหน้า All production orders","Job น้อยเทียบในระบบ · Job มาก Export to Excel","แถว FALSE ถูกกด Estimate แล้ว"],
- quiz:[{q:"ผลสูตรเป็น FALSE หมายถึงอะไร",o:["ข้อมูลตรงกัน","Quantity กับ Estimated ไม่ตรงกัน PLN ต้องกด Estimate Job","Job ถูกยกเลิก"],a:1,w:"FALSE = ข้อมูลไม่ตรงกัน ต้องแก้ด้วยการ Estimate Job"},{q:"Field ที่ต้องเลือกตอน Insert column คือข้อใด",o:["Estimated (Date)","CW estimated (Number)","Estimated (Number)"],a:2,w:"ติ๊กเฉพาะ Estimated ชนิด Number"}],
- tool:null,
- open:["โจทย์ท้ายบทในสไลด์: Job KPD ที่ Status “Scheduled” มีค่า FALSE กี่รายการ ให้ใช้ไฟล์ Export จริงของวันนี้ กรอง Status = Scheduled แล้วนับแถว FALSE"]},
 
 {id:"l-usage",g:"B",sg:"B1",t:"คำนวณ Material Usage ใน D365",who:"MRP",slides:4,
  src:"วิธีคำนวณ Mat'l Usage ในระบบ D365.pptx",
@@ -333,6 +322,17 @@ const L=[
  check:["ก่อนปล่อยแผน: Job Bulk Cover Job บรรจุครบ","Planned batch order ที่เป็น junk: จำนวน = ยอดจริง · Approved · ไม่มี BOM & Route","แจ้ง MKT ปรับ SO เมื่อยอดผลิตไม่ครบ","Job บรรจุกับ Job Bulk ตรงกันทั้งจำนวนและวันที่"],
  quiz:[{q:"Job Bulk 486 kg แต่ Job บรรจุต้องใช้ 486.17 kg ผลคืออะไร",o:["ไม่มีอะไรเกิดขึ้น","ระบบสร้าง Planned batch order และดึง RM ตาม Batch size","ระบบปรับ Job Bulk อัตโนมัติ"],a:1,w:"ขาดเพียง 0.17 kg ระบบก็สร้าง Planned batch order ขึ้นมาเติม"},{q:"ระหว่างรอ MKT ปรับ SO วิธีแก้เฉพาะหน้าคือข้อใด",o:["ลบ Planned batch order ทิ้ง","ปรับจำนวน = ยอดขาดจริง · Approved · ไม่มี BOM & Route","เพิ่ม Safety stock"],a:1,w:"ระบบยังเห็น SO ถูก Cover แต่ไม่ดึง RM & PK เพิ่ม"},{q:"2AO1060 ต้องการแค่ 2 kg (ตัวอย่างเบิก RD) ระบบสร้าง Planned batch กี่ kg",o:["2 kg","598 kg","900 kg"],a:2,w:"ระบบสร้างเต็ม Batch size 900 kg"}],
  open:[]},
+
+{id:"l-estimate",g:"B",sg:"B3",t:"วิธีการตรวจสอบว่า Estimate Job แล้วหรือยัง",who:"MPS · MRP",slides:13,
+ src:"วิธีการตรวจสอบการ Estimate Job ใน D365.pptx (และ Tip & Trick ฉบับสั้น)",
+ one:"แก้ Job ทุกครั้งต้องกด Estimate ถ้าไม่กด ระบบยังคำนวณ Usage ตามคำสั่งผลิตเดิม ทำให้ RM & PK ที่เตรียมหรือสินค้าที่ผลิตขาดหรือเกิน",
+ steps:[["เข้า All production orders","Production control › Production orders › All production orders"],["Insert column Estimated","จุด 3 จุดด้านขวา › Insert columns › กรอง Contains “estimate” › Apply"],["เลือก Field ให้ถูก","เลือก Estimated ชนิด Number แล้วกด Update (ในรายการมี 3 ตัว: Estimated Date, Estimated Number, CW estimated Number)"],["เทียบ Quantity กับ Estimated","Job น้อยดูในระบบได้เลย · Job มากให้ Export to Excel (คลิกขวาหัว Column › Export all rows › Download)"],["ตรวจด้วยสูตร","ในตัวอย่างใช้ =G2=E2 (ตำแหน่งคอลัมน์ขึ้นกับไฟล์) TRUE = ตรงกัน · FALSE = ไม่ตรง ต้องกด Estimate Job"]],
+ tables:[],
+ warn:["แถวที่ผลเป็น FALSE ให้กด Estimate Job ซ้ำแล้วตรวจอีกครั้ง"],
+ check:["เพิ่ม Column Estimated (Number) ในหน้า All production orders","Job น้อยเทียบในระบบ · Job มาก Export to Excel","แถว FALSE ถูกกด Estimate แล้ว"],
+ quiz:[{q:"ผลสูตรเป็น FALSE หมายถึงอะไร",o:["ข้อมูลตรงกัน","Quantity กับ Estimated ไม่ตรงกัน PLN ต้องกด Estimate Job","Job ถูกยกเลิก"],a:1,w:"FALSE = ข้อมูลไม่ตรงกัน ต้องแก้ด้วยการ Estimate Job"},{q:"Field ที่ต้องเลือกตอน Insert column คือข้อใด",o:["Estimated (Date)","CW estimated (Number)","Estimated (Number)"],a:2,w:"ติ๊กเฉพาะ Estimated ชนิด Number"}],
+ tool:null,
+ open:["โจทย์ท้ายบทในสไลด์: Job KPD ที่ Status “Scheduled” มีค่า FALSE กี่รายการ ให้ใช้ไฟล์ Export จริงของวันนี้ กรอง Status = Scheduled แล้วนับแถว FALSE"]},
 
 {id:"l-mps",g:"C",t:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS",who:"MPS · PLN · PD",slides:32,
  src:"คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS Rev.00.pptx",
