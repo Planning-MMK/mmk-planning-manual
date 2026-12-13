@@ -213,6 +213,16 @@ const L=[
  quiz:[{q:"Item ที่เก็บ Stock 2 คลัง ต้องทำอะไรเพื่อให้ระบบสร้างแผนโอนย้าย",o:["ตั้ง Planned order type เป็น Transfer ที่ Item coverage","เปิด PR เองทุกครั้ง","เพิ่ม Safety stock"],a:0,w:"ตามเอกสาร W-PLN-004 ต้องตั้ง Item coverage ให้ Planned order type = Transfer"},{q:"Coverage group PRTO1D-3N1 ตามเอกสารหมายถึงอะไร",o:["รวบความต้องการ 3 วัน โอนล่วงหน้า 1 วัน","รวบความต้องการ 1 วัน โอนล่วงหน้า 3 วัน","สั่งซื้อ 1 ครั้งต่อ 3 วัน"],a:1,w:"เอกสารอธิบายว่ารวบแผนที่ 1 วัน และ Transfer stock ล่วงหน้า 3 วันก่อนวันใช้งาน"}],
  open:["ภาพหน้า 5 หัวข้อหน้าจอเขียน Warehouse 200 แต่แถวที่ตั้งเป็น 100 ข้อความเขียน 100 และ Main warehouse = 200","ภาพ Overview แสดงกลุ่ม P30D-7N365 ส่วน Tab General ระบุ PRTO1D-3N1 เอกสารไม่อธิบายความต่าง","ชื่อคลังปลายทางในคำอธิบายสะกดเพี้ยน ควรยืนยันว่าคือ Warehouse 100 หรือไม่","เอกสารไม่ระบุเกณฑ์เลือก Coverage group ตามประเภท Item และไม่ระบุว่าหลังรัน MRP ควรตรวจแผนโอนหรือไม่"]},
 
+{id:"l-mrpscope",g:"B",t:"ขอบเขตการทำงานในส่วนของ MRP",who:"MRP",slides:1,
+ src:"Scope การทำงานในส่วนของ MRP.png",
+ one:"งาน MRP มี 7 ขั้นหลัก ตั้งแต่รับออเดอร์ใน D365 เช็คกำลังการผลิต วิเคราะห์วัตถุดิบ ยืนยันวันส่งมอบ ติดตามผลิตและ Supplier เปิด Job Rework จนถึงสรุป Balance Stock เชื่อมโยงฝ่ายวางแผน จัดซื้อ ผลิต และการตลาด เพื่อการส่งมอบที่แม่นยำ",
+ steps:[["รับออเดอร์ D365","ตรวจสอบจำนวนสั่งซื้อเทียบกับ MOQ สินค้า"],["เช็คกำลังการผลิต","ประสาน PLN-MPS ตรวจสต็อกและ BOM ก่อนเปิดใบสั่งผลิต"],["วิเคราะห์วัตถุดิบ","คำนวณความต้องการ RM/PK และเปิด PR เสนออนุมัติ"],["ยืนยันวันส่งมอบ","แจ้งยืนยันกำหนดส่งสินค้าให้ MKT ภายใน 5 วันทำการ"],["ติดตามผลิตและ Supplier","ติดตามแผนผลิตและประสานงาน Call off วัตถุดิบ"],["เปิด Job Rework","จัดการคัดแยกเมื่อ FG, Bulk หรือบรรจุภัณฑ์มีปัญหา"],["สรุป Balance Stock","รายงานยอดคงเหลือหลังผลิตให้ MKT และลูกค้า"]],
+ tables:[{h:"ขั้นตอนกับบทเรียนที่เกี่ยวข้องในคู่มือนี้",c:["ขั้น","บทเรียนที่เกี่ยวข้อง"],r:[["01 รับออเดอร์ D365","Flow การทำงานของ Planning: จากรับ SO ถึง Confirm ลูกค้า"],["02 เช็คกำลังการผลิต","คู่มือการทำงานวางแผนผลิต ส่วนงาน MPS · วิธีการปรับและแก้ไข Job"],["03 วิเคราะห์วัตถุดิบ","วิธีการคำนวณ Material Usage · อ่านหน้า Net Requirement · วิธีการเปิด PO RM และ PK กลุ่ม One Price"],["04 ยืนยันวันส่งมอบ","Flow การทำงานของ Planning (Confirm ภายใน 5 วันทำการ)"],["05 ติดตามผลิตและ Supplier","วิธีการ Split PO กรณีแบ่งส่ง · วิธีการแก้ไขกำหนดส่งสินค้าใน PO"],["06 เปิด Job Rework","วิธีการเปิด Job Rework FG · วิธีการเปิด Job Rework PK · Flow Rework FG"],["07 สรุป Balance Stock","ยังไม่มีบทเรียนเฉพาะ"]]}],
+ warn:["ยืนยันวันส่งมอบให้ MKT ภายใน 5 วันทำการ","เช็คสต็อกและ BOM กับ PLN-MPS ก่อนเปิดใบสั่งผลิตทุกครั้ง"],
+ check:["ตรวจจำนวนสั่งซื้อเทียบ MOQ","ประสาน PLN-MPS เช็คกำลังผลิต สต็อก และ BOM","คำนวณ RM/PK และเปิด PR","ยืนยันวันส่งมอบกับ MKT ภายใน 5 วันทำการ","ติดตามแผนผลิตและ Call off วัตถุดิบ","เปิด Job Rework เมื่อมีปัญหา","สรุป Balance Stock ให้ MKT และลูกค้า"],
+ quiz:[{q:"ขั้นแรกของงาน MRP เมื่อรับออเดอร์ใน D365 คืออะไร",o:["เปิด PR ทันที","ตรวจจำนวนสั่งซื้อเทียบกับ MOQ","ลงแผนผลิตใน Daily Plan"],a:1,w:"ขั้น 01 รับออเดอร์ D365: ตรวจสอบจำนวนสั่งซื้อเทียบกับ MOQ สินค้า"},{q:"หลังผลิตเสร็จ MRP ต้องทำอะไรเพื่อลด Write-off",o:["สรุป Balance Stock ให้ MKT และลูกค้า","ปิด Job โดยไม่แจ้งใคร","โอน Stock ไปคลังอื่น"],a:0,w:"ขั้น 07 สรุป Balance Stock: รายงานยอดคงเหลือหลังผลิตให้ MKT และลูกค้า"}],
+ open:[]},
+
 {id:"l-adjjob",g:"B",sg:"B1",t:"วิธีการปรับและแก้ไข Job",who:"MPS",slides:14,
  src:"การปรับ Job ผลิตใน D365.pptx",
  one:"4 งานที่ทำบ่อย: ปรับ Start date, แก้จำนวนสั่งผลิต, Split Job และแก้ไข Route ตัวอย่างในสไลด์ใช้ Job KPD260016368 (Item 6262PNC0018, 10,215 PC)",
@@ -427,7 +437,7 @@ let done={};try{done=JSON.parse(S.get("pl-done")||"{}")}catch(e){done={}}
 const byId=id=>L.find(l=>l.id===id);
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
-const parts=g=>{const G=GROUPS[g];return G.subs?Object.keys(G.subs).map(s=>({s,n:G.subs[s].n,d:G.subs[s].d,ls:L.filter(x=>x.g===g&&x.sg===s)})):[{s:null,ls:L.filter(x=>x.g===g)}]};
+const parts=g=>{const G=GROUPS[g];if(!G.subs)return [{s:null,ls:L.filter(x=>x.g===g)}];const top=L.filter(x=>x.g===g&&!x.sg);return (top.length?[{s:null,top:1,ls:top}]:[]).concat(Object.keys(G.subs).map(s=>({s,n:G.subs[s].n,d:G.subs[s].d,ls:L.filter(x=>x.g===g&&x.sg===s)})))};
 const gname=l=>GROUPS[l.g].n+(l.sg?" · "+GROUPS[l.g].subs[l.sg].n:"");
 function buildNav(cur){
  let h="";
@@ -508,7 +518,7 @@ function toc(){
    if(l.warn.length)s.push(["warn","ข้อควรระวัง"]);
    s.push(["check","Checklist"],["quiz",`ทดสอบ ${l.quiz.length} ข้อ`]);
    if(l.open.length)s.push(["open","ประเด็นที่ควรยืนยัน"]);
-   h+=`<li><span class="no">${P.s?P.s+"."+(k+1):g+(k+1)}</span><span><a class="t" href="#${l.id}">${esc(l.t)}</a>${done[l.id]?'<span class="ok">✓ เรียนแล้ว</span>':""}</span><span class="sub">${s.map(x=>`<a href="#${l.id}-${x[0]}">${x[1]}</a>`).join("")}</span></li>`;
+   h+=`<li><span class="no">${P.s?P.s+"."+(k+1):P.top?g+"0":g+(k+1)}</span><span><a class="t" href="#${l.id}">${esc(l.t)}</a>${done[l.id]?'<span class="ok">✓ เรียนแล้ว</span>':""}</span><span class="sub">${s.map(x=>`<a href="#${l.id}-${x[0]}">${x[1]}</a>`).join("")}</span></li>`;
   });
   h+=`</ol>`;}
  }
